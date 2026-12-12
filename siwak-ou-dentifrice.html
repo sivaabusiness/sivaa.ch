@@ -204,8 +204,12 @@
     <style id="sivaa-article-wrap">
         /* Colonne d'article : jamais plus large que l'écran, coupure des mots longs (allemand) */
         .article-layout { grid-template-columns: minmax(0, 1fr); }
-        @media (min-width: 1024px) { .article-layout { grid-template-columns: minmax(0, 1fr) 280px; } }
         .article-layout > * { min-width: 0; }
+        .hero-grid { display: grid; gap: 4rem; grid-template-columns: minmax(0, 1fr); }
+        @media (min-width: 1024px) { .hero-grid { grid-template-columns: minmax(0, 1fr) 280px; } }
+        .hero-grid > * { min-width: 0; }
+        @media (max-width: 1023.98px) { .sidebar-desktop-only { display: none; } }
+        @media (min-width: 1024px) { .sidebar-mobile-only { display: none; } }
         .article-body { overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
     </style>
 <style id="sivaa-a11y">.footer-col li a,.footer-bottom a,.footer-inner a{display:inline-block;padding:.3rem 0}.footer-col li a{font-size:.82rem}.warning-mandatory strong{color:#ef8180!important}@media (max-width:480px){.blog-card p,[data-i18n="info_note"],.warning-mandatory p{font-size:12px}}</style>
@@ -225,38 +229,69 @@
 </nav>
 
 <section class="article-hero">
-    <div class="container animate-fade-up">
-        <div class="breadcrumb" aria-label="Fil d'Ariane" role="navigation">
-            <a href="index.html">Accueil</a>
-            <span>›</span>
-            <a href="blog.html">Journal</a>
-            <span>›</span>
-            <span style="color:var(--text-variant);">Siwak ou Dentifrice</span>
+    <div class="container animate-fade-up hero-grid">
+        <div>
+            <div class="breadcrumb" aria-label="Fil d'Ariane" role="navigation">
+                <a href="index.html">Accueil</a>
+                <span>›</span>
+                <a href="blog.html">Journal</a>
+                <span>›</span>
+                <span style="color:var(--text-variant);">Siwak ou Dentifrice</span>
+            </div>
+
+            <h1>Siwak ou <em class="accent">Dentifrice</em> : Que Choisir ?</h1>
+
+            <p class="intro">
+                Trois produits, trois logiques différentes — et une question qui revient souvent à Genève et dans le
+                reste de la Suisse chez celles et ceux qui découvrent le Siwak. Voici une comparaison neutre, sourcée,
+                avec ce qu'en disent les études cliniques et les dentistes.
+            </p>
+
+            <div class="article-meta">
+                <span class="meta-pill">
+                    <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:0.9em;height:0.9em;"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    Lecture · 7 min
+                </span>
+                <span class="meta-pill">
+                    <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:0.9em;height:0.9em;"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    12 Déc 2026
+                </span>
+                <span class="meta-pill">
+                    <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:0.9em;height:0.9em;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    SIVÀA Geneva
+                </span>
+            </div>
+            <img class="article-cover" src="siwak-ou-dentifrice-800.webp" srcset="siwak-ou-dentifrice-480.webp 480w, siwak-ou-dentifrice-800.webp 800w, siwak-ou-dentifrice-1200.webp 1200w" sizes="(max-width: 767px) 100vw, 640px" width="1505" height="640" alt="Comparaison visuelle entre un bâton de Miswak (Siwak) et un tube de dentifrice classique" fetchpriority="high" decoding="async" style="max-width:44rem;" />
         </div>
 
-        <h1>Siwak ou <em class="accent">Dentifrice</em> : Que Choisir ?</h1>
+        <aside class="article-sidebar sidebar-desktop-only">
+            <div class="sidebar-card">
+                <h4>Sommaire</h4>
+                <ul class="toc-list">
+                    <li><a href="#trois-outils">I. Trois logiques différentes</a></li>
+                    <li><a href="#etudes">II. Les études cliniques</a></li>
+                    <li><a href="#avis-dentistes">III. L'avis des dentistes</a></li>
+                    <li><a href="#tableau">IV. Tableau comparatif</a></li>
+                    <li><a href="#sivaa">V. Et SIVÀA dans tout ça ?</a></li>
+                    <li><a href="#conclusion">VI. Que choisir ?</a></li>
+                </ul>
+            </div>
 
-        <p class="intro">
-            Trois produits, trois logiques différentes — et une question qui revient souvent à Genève et dans le
-            reste de la Suisse chez celles et ceux qui découvrent le Siwak. Voici une comparaison neutre, sourcée,
-            avec ce qu'en disent les études cliniques et les dentistes.
-        </p>
+            <div class="cta-sidebar">
+                <h4>Siwak Premium SIVÀA</h4>
+                <p>Essayez le Siwak en complément de votre routine actuelle, en toute simplicité.</p>
+                <a href="siwak-premium.html" class="btn-primary" style="width:100%;justify-content:center;">
+                    Voir le Siwak Premium →
+                </a>
+                <p style="font-size:0.68rem;color:#858f7c;margin-top:0.75rem;margin-bottom:0;">Livraison Swiss Post · expédition sous 48h + 2–3 jours</p>
+            </div>
 
-        <div class="article-meta">
-            <span class="meta-pill">
-                <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:0.9em;height:0.9em;"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                Lecture · 7 min
-            </span>
-            <span class="meta-pill">
-                <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:0.9em;height:0.9em;"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                12 Déc 2026
-            </span>
-            <span class="meta-pill">
-                <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:0.9em;height:0.9em;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                SIVÀA Geneva
-            </span>
-        </div>
-        <img class="article-cover" src="siwak-ou-dentifrice-800.webp" srcset="siwak-ou-dentifrice-480.webp 480w, siwak-ou-dentifrice-800.webp 800w, siwak-ou-dentifrice-1200.webp 1200w" sizes="(max-width: 767px) 100vw, 640px" width="1505" height="640" alt="Comparaison visuelle entre un bâton de Miswak (Siwak) et un tube de dentifrice classique" fetchpriority="high" decoding="async" style="max-width:44rem;" />
+            <div class="sidebar-card" style="border-color:rgba(157,215,90,0.15);">
+                <h4 style="font-size:0.85rem;">À lire aussi</h4>
+                <a href="siwak-vs-brosse-a-dents.html" style="display:block;font-size:0.78rem;color:var(--primary);margin-bottom:0.5rem;line-height:1.5;">Faut-il remplacer sa brosse à dents par le Siwak ? →</a>
+                <a href="article-siwak.html" style="display:block;font-size:0.78rem;color:var(--primary);line-height:1.5;">Qu'est-ce que le Siwak ? Bienfaits et Sunna →</a>
+            </div>
+        </aside>
     </div>
 </section>
 
@@ -462,19 +497,7 @@
 
         </article>
 
-        <aside class="article-sidebar">
-            <div class="sidebar-card">
-                <h4>Sommaire</h4>
-                <ul class="toc-list">
-                    <li><a href="#trois-outils">I. Trois logiques différentes</a></li>
-                    <li><a href="#etudes">II. Les études cliniques</a></li>
-                    <li><a href="#avis-dentistes">III. L'avis des dentistes</a></li>
-                    <li><a href="#tableau">IV. Tableau comparatif</a></li>
-                    <li><a href="#sivaa">V. Et SIVÀA dans tout ça ?</a></li>
-                    <li><a href="#conclusion">VI. Que choisir ?</a></li>
-                </ul>
-            </div>
-
+        <aside class="article-sidebar sidebar-mobile-only">
             <div class="cta-sidebar">
                 <h4>Siwak Premium SIVÀA</h4>
                 <p>Essayez le Siwak en complément de votre routine actuelle, en toute simplicité.</p>
