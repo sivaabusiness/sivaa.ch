@@ -1,2 +1,6 @@
 .DS_Store
 _build/node_modules/
+.vercel
+.dev-kv.json
+.dev-stats.json
+.dev-appels.json
