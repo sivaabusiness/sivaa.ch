@@ -204,12 +204,13 @@
     <style id="sivaa-article-wrap">
         /* Colonne d'article : jamais plus large que l'écran, coupure des mots longs (allemand) */
         .article-layout { grid-template-columns: minmax(0, 1fr); }
+        @media (min-width: 1024px) { .article-layout { grid-template-columns: minmax(0, 1fr) 280px; } }
         .article-layout > * { min-width: 0; }
-        .hero-grid { display: grid; gap: 4rem; grid-template-columns: minmax(0, 1fr); }
-        @media (min-width: 1024px) { .hero-grid { grid-template-columns: minmax(0, 1fr) 280px; } }
-        .hero-grid > * { min-width: 0; }
         @media (max-width: 1023.98px) { .sidebar-desktop-only { display: none; } }
         @media (min-width: 1024px) { .sidebar-mobile-only { display: none; } }
+        .article-hero { padding: 2rem 0 0; background: none; }
+        .article-hero .intro { margin-bottom: 1.5rem; }
+        .article-hero .article-cover { margin-top: 2rem; }
         .article-body { overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
     </style>
 <style id="sivaa-a11y">.footer-col li a,.footer-bottom a,.footer-inner a{display:inline-block;padding:.3rem 0}.footer-col li a{font-size:.82rem}.warning-mandatory strong{color:#ef8180!important}@media (max-width:480px){.blog-card p,[data-i18n="info_note"],.warning-mandatory p{font-size:12px}}</style>
@@ -228,9 +229,11 @@
     </div>
 </nav>
 
-<section class="article-hero">
-    <div class="container animate-fade-up hero-grid">
+<div class="container">
+    <div class="article-layout">
+
         <div>
+        <div class="article-hero animate-fade-up">
             <div class="breadcrumb" aria-label="Fil d'Ariane" role="navigation">
                 <a href="index.html">Accueil</a>
                 <span>›</span>
@@ -263,40 +266,6 @@
             </div>
             <img class="article-cover" src="siwak-ou-dentifrice-800.webp" srcset="siwak-ou-dentifrice-480.webp 480w, siwak-ou-dentifrice-800.webp 800w, siwak-ou-dentifrice-1200.webp 1200w" sizes="(max-width: 767px) 100vw, 640px" width="1505" height="640" alt="Comparaison visuelle entre un bâton de Miswak (Siwak) et un tube de dentifrice classique" fetchpriority="high" decoding="async" style="max-width:44rem;" />
         </div>
-
-        <aside class="article-sidebar sidebar-desktop-only">
-            <div class="sidebar-card">
-                <h4>Sommaire</h4>
-                <ul class="toc-list">
-                    <li><a href="#trois-outils">I. Trois logiques différentes</a></li>
-                    <li><a href="#etudes">II. Les études cliniques</a></li>
-                    <li><a href="#avis-dentistes">III. L'avis des dentistes</a></li>
-                    <li><a href="#tableau">IV. Tableau comparatif</a></li>
-                    <li><a href="#sivaa">V. Et SIVÀA dans tout ça ?</a></li>
-                    <li><a href="#conclusion">VI. Que choisir ?</a></li>
-                </ul>
-            </div>
-
-            <div class="cta-sidebar">
-                <h4>Siwak Premium SIVÀA</h4>
-                <p>Essayez le Siwak en complément de votre routine actuelle, en toute simplicité.</p>
-                <a href="siwak-premium.html" class="btn-primary" style="width:100%;justify-content:center;">
-                    Voir le Siwak Premium →
-                </a>
-                <p style="font-size:0.68rem;color:#858f7c;margin-top:0.75rem;margin-bottom:0;">Livraison Swiss Post · expédition sous 48h + 2–3 jours</p>
-            </div>
-
-            <div class="sidebar-card" style="border-color:rgba(157,215,90,0.15);">
-                <h4 style="font-size:0.85rem;">À lire aussi</h4>
-                <a href="siwak-vs-brosse-a-dents.html" style="display:block;font-size:0.78rem;color:var(--primary);margin-bottom:0.5rem;line-height:1.5;">Faut-il remplacer sa brosse à dents par le Siwak ? →</a>
-                <a href="article-siwak.html" style="display:block;font-size:0.78rem;color:var(--primary);line-height:1.5;">Qu'est-ce que le Siwak ? Bienfaits et Sunna →</a>
-            </div>
-        </aside>
-    </div>
-</section>
-
-<div class="container">
-    <div class="article-layout">
 
         <article class="article-body" id="article-content">
 
@@ -498,6 +467,36 @@
         </article>
 
         <aside class="article-sidebar sidebar-mobile-only">
+            <div class="cta-sidebar">
+                <h4>Siwak Premium SIVÀA</h4>
+                <p>Essayez le Siwak en complément de votre routine actuelle, en toute simplicité.</p>
+                <a href="siwak-premium.html" class="btn-primary" style="width:100%;justify-content:center;">
+                    Voir le Siwak Premium →
+                </a>
+                <p style="font-size:0.68rem;color:#858f7c;margin-top:0.75rem;margin-bottom:0;">Livraison Swiss Post · expédition sous 48h + 2–3 jours</p>
+            </div>
+
+            <div class="sidebar-card" style="border-color:rgba(157,215,90,0.15);">
+                <h4 style="font-size:0.85rem;">À lire aussi</h4>
+                <a href="siwak-vs-brosse-a-dents.html" style="display:block;font-size:0.78rem;color:var(--primary);margin-bottom:0.5rem;line-height:1.5;">Faut-il remplacer sa brosse à dents par le Siwak ? →</a>
+                <a href="article-siwak.html" style="display:block;font-size:0.78rem;color:var(--primary);line-height:1.5;">Qu'est-ce que le Siwak ? Bienfaits et Sunna →</a>
+            </div>
+        </aside>
+        </div>
+
+        <aside class="article-sidebar sidebar-desktop-only">
+            <div class="sidebar-card">
+                <h4>Sommaire</h4>
+                <ul class="toc-list">
+                    <li><a href="#trois-outils">I. Trois logiques différentes</a></li>
+                    <li><a href="#etudes">II. Les études cliniques</a></li>
+                    <li><a href="#avis-dentistes">III. L'avis des dentistes</a></li>
+                    <li><a href="#tableau">IV. Tableau comparatif</a></li>
+                    <li><a href="#sivaa">V. Et SIVÀA dans tout ça ?</a></li>
+                    <li><a href="#conclusion">VI. Que choisir ?</a></li>
+                </ul>
+            </div>
+
             <div class="cta-sidebar">
                 <h4>Siwak Premium SIVÀA</h4>
                 <p>Essayez le Siwak en complément de votre routine actuelle, en toute simplicité.</p>
