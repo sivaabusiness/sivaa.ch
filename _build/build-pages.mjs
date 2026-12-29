@@ -389,6 +389,7 @@ function head(lang, key, meta, jsonld, ogImage) {
     <link rel="alternate" hreflang="de" href="${SITE + URLS[key].de}"/>
     <link rel="alternate" hreflang="x-default" href="${SITE + URLS[key].fr}"/>
     <link rel="icon" href="/sivaa.png" type="image/png">
+    <script src="/api/suivi" defer></script>
     <meta property="og:type" content="${key.startsWith('p') ? 'product' : 'website'}"/>
     <meta property="og:title" content="${escAttr(meta.title)}"/>
     <meta property="og:description" content="${escAttr(meta.desc)}"/>
@@ -468,7 +469,7 @@ const FAB_FR = `<div class="whatsapp-fab">
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Contacter SIVÀA Geneva sur WhatsApp"
-    >
+     data-cta="whatsapp">
         <button class="whatsapp-btn" type="button" aria-hidden="true" tabindex="-1">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
         </button>
@@ -704,8 +705,8 @@ ${navHtml(lang)}
         <div class="pp-buy">
             ${i(p.price, 'p', 'pp-price')}${bundle}${thickness}
             <div class="pp-actions">
-                <a href="${URLS.checkout[lang]}" class="btn-primary" data-i18n="${p.buy}">${t(p.buy)}</a>
-                <a href="https://wa.me/${WA}?text=${encodeURIComponent(waText)}" class="btn-ghost" target="_blank" rel="noopener noreferrer" data-i18n="pp.whatsapp">${t('pp.whatsapp')}</a>
+                <a href="${URLS.checkout[lang]}?p=${{ p1: 'siwak', p2: 'allotogo', p3: 'upsell', p4: 'girofle', p5: 'charbon' }[p.id]}" class="btn-primary" data-i18n="${p.buy}">${t(p.buy)}</a>
+                <a href="https://wa.me/${WA}?text=${encodeURIComponent(waText)}" class="btn-ghost" target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-i18n="pp.whatsapp">${t('pp.whatsapp')}</a>
             </div>
         </div>
     </div>
@@ -772,7 +773,7 @@ ${navHtml(lang)}
     </div>${mapHtml(lang)}
     <div class="ship-actions">
         <a href="${URLS.checkout[lang]}" class="btn-primary" data-i18n="ship.cta">${t('ship.cta')}</a>
-        <a href="https://wa.me/${WA}?text=${encodeURIComponent(waText)}" class="btn-ghost" target="_blank" rel="noopener noreferrer" data-i18n="ship.contact">${t('ship.contact')}</a>
+        <a href="https://wa.me/${WA}?text=${encodeURIComponent(waText)}" class="btn-ghost" target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-i18n="ship.contact">${t('ship.contact')}</a>
     </div>
 </div>
 </main>
@@ -848,9 +849,10 @@ const toDe = { 'index.html': URLS.home.de, '/': URLS.home.de, '/index.html': URL
 for (const k of Object.keys(URLS)) { toDe[URLS[k].fr] = URLS[k].de; toDe[URLS[k].fr.slice(1)] = URLS[k].de; }
 const deLink = (v) => {
     if (!v || /^(https?:|\/\/|#|mailto:|tel:|data:|javascript:)/.test(v)) return v;
-    const [p, h] = v.split('#');
+    const [pq, h] = v.split('#');
+    const [p, q] = pq.split('?');
     const abs = p.startsWith('/') ? p : '/' + p;
-    return (toDe[p] ?? toDe[abs] ?? abs) + (h !== undefined ? '#' + h : '');
+    return (toDe[p] ?? toDe[abs] ?? abs) + (q !== undefined ? '?' + q : '') + (h !== undefined ? '#' + h : '');
 };
 const WA_DE = new Map([
     ["Bonjour SIVÀA Geneva, j'ai une question sur le Siwak 🌿", 'Hallo SIVÀA Geneva, ich habe eine Frage zum Siwak 🌿'],
@@ -987,6 +989,8 @@ const written = [];
 for (const key of HAND) {
     const dom = new JSDOM(srcFr[key]);
     const doc = dom.window.document;
+    /* Articles qui n'existent qu'en français : pas de carte dans le journal allemand */
+    if (key === 'blog') doc.querySelectorAll('a[href*="siwak-ou-dentifrice.html"]').forEach((a) => a.closest('article.blog-card')?.remove());
     let meta = key === 'home' ? HOME_DE : PAGE_DE[key];
     if (DE_TXT[key]) {
         const d = parseDe(path.join(import.meta.dirname, 'de', DE_TXT[key] + '.de.txt'));
@@ -1047,6 +1051,8 @@ for (const lang of ['fr', 'de']) {
 /* ── Sitemap : chaque page FR avec son équivalent DE ────────── */
 const PRIO = { home: ['weekly', '1.0'], checkout: ['weekly', '0.9'], blog: ['weekly', '0.8'], contact: ['monthly', '0.6'], ship: ['monthly', '0.7'], legal: ['yearly', '0.3'], privacy: ['yearly', '0.3'] };
 const entries = [];
+/* Articles qui n'existent qu'en français */
+const FR_ONLY = ['/siwak-ou-dentifrice.html'];
 for (const k of Object.keys(URLS)) for (const lang of ['fr', 'de']) {
     const [changefreq, priority] = PRIO[k] || (k.startsWith('a') ? ['monthly', '0.7'] : ['monthly', '0.9']);
     entries.push({ loc: SITE + URLS[k][lang], key: k, changefreq, priority: lang === 'de' && k === 'home' ? '0.9' : priority });
@@ -1054,9 +1060,10 @@ for (const k of Object.keys(URLS)) for (const lang of ['fr', 'de']) {
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entries.map((e) => `  <url>\n    <loc>${e.loc}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n    <xhtml:link rel="alternate" hreflang="fr" href="${SITE + URLS[e.key].fr}"/>\n    <xhtml:link rel="alternate" hreflang="de" href="${SITE + URLS[e.key].de}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE + URLS[e.key].fr}"/>\n  </url>`).join('\n')}
+${FR_ONLY.map((u) => `  <url>\n    <loc>${SITE + u}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n    <xhtml:link rel="alternate" hreflang="fr" href="${SITE + u}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE + u}"/>\n  </url>`).join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml);
 
 console.log('i18n.js?v=' + I18N_VER + '\nPages générées :\n  ' + written.join('\n  '));
-console.log('sitemap.xml : ' + entries.length + ' URL');
+console.log('sitemap.xml : ' + (entries.length + FR_ONLY.length) + ' URL');

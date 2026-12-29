@@ -200,7 +200,7 @@
   function monter(el, J, opts){
     opts = opts || {};
     if (!document.getElementById('sv-css')) { var st = document.createElement('style'); st.id = 'sv-css'; st.textContent = CSS; document.head.appendChild(st); }
-    var F = { jours: 30, source: 'ads', app: 'tout', groupe: 'tout' };
+    var F = { jours: 30, source: 'tout', app: 'tout', groupe: 'tout' };
     var tousGroupes = {};
     Object.keys(J || {}).forEach(function(d){ for (var k in J[d]) { var p = k.split('|'); if (p[0] === '~') tousGroupes[p[3]] = 1; else if (p.length === 7) tousGroupes[p[5]] = 1; else if (p.length === 6) tousGroupes['-'] = 1; } });
     var listeG = Object.keys(tousGroupes).sort();
@@ -209,14 +209,12 @@
     el.innerHTML =
       '<div class="filtres">' +
         '<div class="grp" data-f="jours"><span>Période</span><button data-v="7">7 j</button><button data-v="14">14 j</button><button class="on" data-v="30">30 j</button><button data-v="60">60 j</button></div>' +
-        '<div class="grp" data-f="source"><span>Visites</span><button class="on" data-v="ads">Pub Google</button><button data-v="tout">Toutes</button></div>' +
         '<div class="grp" data-f="app"><span>Appareil</span><button class="on" data-v="tout">Tous</button><button data-v="mobile">Mobile</button><button data-v="ordi">Ordinateur</button></div>' +
         (listeG.length > 1 ? '<div class="grp"><span>Groupe</span><select data-g><option value="tout">Tous les groupes</option>' +
           listeG.map(function(g){ return '<option value="' + esc(g) + '">' + esc(g === '-' ? 'sans ?travaux=' : g) + '</option>'; }).join('') + '</select></div>' : '') +
       '</div>' +
       '<div class="kpis" data-z="kpis"></div>' +
       '<section class="bloc"><h2>🧭 Le tunnel du formulaire</h2><p class="hint">Sur 100 visiteurs, combien choisissent un service, commencent à remplir leurs coordonnées, tapent leur numéro, et envoient. La plus grosse perte, c’est là qu’il faut travailler.</p><div data-z="tunnel"></div></section>' +
-      '<section class="bloc"><h2>🎯 Par groupe d’annonces</h2><p class="hint">Le groupe = le mot après <b>?travaux=</b> dans l’adresse de tes annonces : c’est ce qui dit au site de quel groupe vient la visite. À partir de ' + REGLES.clicsJour + ' visites par jour sur un groupe, un test de page devient possible pour ce groupe.</p><div class="scroll" data-z="groupes"></div></section>' +
       '<section class="bloc"><h2>🔧 Les services choisis</h2><p class="hint">Quel service les visiteurs choisissent (tuile de l’accueil, bouton du formulaire, page d’un service), et combien de demandes partent pour chacun. Les tuiles donnent le service, les boutons du formulaire le détail (« élagage branches sur le toit »).</p><div class="scroll" data-z="services"></div></section>' +
       '<section class="bloc"><h2>👆 Les boutons cliqués</h2><p class="hint">Chaque appui sur un bouton d’action (barre du bas, boutons des sections, services de l’accueil, ton numéro), page par page. En dessous de 1 % des vues, un bouton ne sert presque à rien.</p><div class="scroll" data-z="ctas"></div></section>' +
       '<section class="bloc"><h2>🛤 Le chemin des visiteurs</h2><p class="hint">Les parcours les plus fréquents, de la page d’arrivée à la fin de la visite. Les chemins qui finissent sur ✅, ce sont tes demandes.</p><div data-z="chemins"></div></section>' +
@@ -231,10 +229,8 @@
       (opts.exporter ? '<p class="hint" style="margin:10px 0 0">Le fichier va avec le prompt « M2 · Lis mes stats » (ou « M4 · Le verdict de mon test ») : tu glisses les deux dans Claude.</p>' : '') +
       '<details class="lire" style="margin-top:10px"><summary>Comment ces chiffres sont mesurés</summary><ul>' +
         '<li>Sans cookie ni bandeau : chaque action ajoute 1 à un compteur du jour. On ne sait rien du visiteur.</li>' +
-        '<li>« Pub Google » = visites arrivées par une annonce. Les autres : Google sans pub, lien direct, autre site.</li>' +
         '<li>Tes propres visites : ouvre une fois ton site avec <b>?moi=1</b> au bout de l’adresse, sur chaque appareil (<b>?moi=0</b> pour annuler).</li>' +
         '<li>Ce n’est pas rétroactif : les chiffres démarrent à la mise à jour du moteur.</li>' +
-        '<li>Les chiffres de Google Ads ne collent jamais à 100 % : bloqueurs de pub, visiteurs qui refusent les cookies, clics d’un même visiteur.</li>' +
       '</ul></details></section>';
 
     function z(n){ return el.querySelector('[data-z="' + n + '"]'); }
@@ -249,7 +245,7 @@
       lireF();
       var r = agreger(J, datesDepuis(F.jours), F), T = r.tot, visites = T.entree;
       z('kpis').innerHTML = [
-        [visites, 'visites' + (F.source === 'ads' ? ' venues de la pub' : '')],
+        [visites, 'visites'],
         [T.f4, 'formulaires envoyés'],
         [T.tel, 'clics sur ton numéro'],
         [pctTxt(T.f4, visites), 'taux de conversion (formulaires ÷ visites) · minimum : 3 %, visé : 5 à 10 %'],
@@ -272,15 +268,6 @@
         }).join('') + '</div>' +
         '<p class="hint" style="margin:10px 0 0">' + pctTxt(Math.max(0, visites - T.f2), visites) + ' des visiteurs ne choisissent jamais de service : ça se travaille en haut de page (titre, photo, premier bouton).</p>' +
         (T.ferr ? '<p class="hint" style="margin:6px 0 0">⚠️ ' + T.ferr + ' fois, quelqu’un a appuyé sur « Envoyer » avec une information manquante.</p>' : '');
-
-      var gs = Object.keys(r.groupes).sort(function(a, b){ return r.groupes[b].entree - r.groupes[a].entree; });
-      z('groupes').innerHTML = !gs.length ? '<p class="vide">Rien sur cette période.</p>' :
-        '<table class="tab"><tr><th>Groupe</th><th>Visites</th><th>Par jour</th><th>Service choisi</th><th>Envoyés</th><th>Clics tél.</th><th>Conversion</th><th>Temps sur le site</th></tr>' +
-        gs.map(function(g){
-          var o = r.groupes[g], parJour = Math.round(o.entree / F.jours * 10) / 10;
-          return '<tr><td>' + esc(nomGroupe(g)) + '</td><td>' + o.entree + '</td><td' + (parJour >= REGLES.clicsJour ? ' class="ok" title="assez de volume pour un test de page"' : '') + '>' +
-            parJour.toLocaleString('fr-FR') + '</td><td>' + o.f2 + '</td><td>' + o.f4 + '</td><td>' + o.tel + '</td><td><b>' + pctTxt(o.f4, o.entree) + '</b></td><td>' + temps(o.duree, o.entree) + '</td></tr>';
-        }).join('') + '</table>';
 
       var ss = Object.keys(r.services).sort(function(a, b){ return (r.services[b].choisi + r.services[b].envoye) - (r.services[a].choisi + r.services[a].envoye); });
       z('services').innerHTML = !ss.length ? '<p class="vide">Aucun service choisi sur cette période.</p>' :
@@ -361,39 +348,33 @@
         return r;
       }
       L.push('STATS DU SITE ' + (opts.site || location.host) + ' — exportées le ' + new Date().toLocaleString('fr-FR'));
-      L.push('Mesure sans cookie : compteurs par jour, depuis l’installation (pas rétroactif). « Pub » = visites venues d’une annonce.');
-      var ads = bloc('30 derniers jours · visites venues de la pub', { source: 'ads', app: 'tout', groupe: 'tout' });
-      bloc('30 derniers jours · pub · mobile', { source: 'ads', app: 'mobile', groupe: 'tout' });
-      bloc('30 derniers jours · pub · ordinateur', { source: 'ads', app: 'ordi', groupe: 'tout' });
-      bloc('30 derniers jours · toutes les visites', tout);
-      L.push('', '== Par groupe d’annonces (30 jours, pub) ==', 'groupe ; visites ; visites par jour ; service choisi ; envoyés ; clics tél. ; conversion ; temps sur le site');
-      Object.keys(ads.groupes).sort(function(a, b){ return ads.groupes[b].entree - ads.groupes[a].entree; }).forEach(function(g){
-        var o = ads.groupes[g];
-        L.push([nomGroupe(g), o.entree, Math.round(o.entree / 30 * 10) / 10, o.f2, o.f4, o.tel, pctTxt(o.f4, o.entree), temps(o.duree, o.entree)].join(' ; '));
-      });
-      L.push('', '== Page par page (30 jours, pub) ==', 'page ; vues ; entrées ; temps sur la page ; lu en bas ; service choisi ; commencé ; envoyés ; clics tél. ; conversion');
-      Object.keys(ads.pages).sort(function(a, b){ return ads.pages[b].vue - ads.pages[a].vue; }).forEach(function(p){
-        var o = ads.pages[p];
+      L.push('Mesure sans cookie : compteurs par jour, depuis l’installation (pas rétroactif).');
+      var tot = bloc('30 derniers jours · toutes les visites', tout);
+      bloc('30 derniers jours · mobile', { source: 'tout', app: 'mobile', groupe: 'tout' });
+      bloc('30 derniers jours · ordinateur', { source: 'tout', app: 'ordi', groupe: 'tout' });
+      L.push('', '== Page par page (30 jours) ==', 'page ; vues ; entrées ; temps sur la page ; lu en bas ; service choisi ; commencé ; envoyés ; clics tél. ; conversion');
+      Object.keys(tot.pages).sort(function(a, b){ return tot.pages[b].vue - tot.pages[a].vue; }).forEach(function(p){
+        var o = tot.pages[p];
         L.push([nomPage(p), o.vue, o.entree, temps(o.duree, o.fin), pctTxt(o.bas, o.vue), o.f2, o.f1, o.f4, o.tel, pctTxt(conv(o), o.vue)].join(' ; '));
       });
-      L.push('', '== Les services choisis (30 jours, pub) ==', 'service ; choisi ; % des visites ; demandes envoyées');
-      Object.keys(ads.services).sort(function(a, b){ return ads.services[b].choisi - ads.services[a].choisi; }).forEach(function(n){
-        var o = ads.services[n];
-        L.push([n.replace(/-/g, ' '), o.choisi, pctTxt(o.choisi, ads.tot.entree), o.envoye].join(' ; '));
+      L.push('', '== Les services choisis (30 jours) ==', 'service ; choisi ; % des visites ; demandes envoyées');
+      Object.keys(tot.services).sort(function(a, b){ return tot.services[b].choisi - tot.services[a].choisi; }).forEach(function(n){
+        var o = tot.services[n];
+        L.push([n.replace(/-/g, ' '), o.choisi, pctTxt(o.choisi, tot.tot.entree), o.envoye].join(' ; '));
       });
-      L.push('', '== Les boutons cliqués (30 jours, pub) ==', 'bouton ; page ; clics ; % des vues de la page');
-      Object.keys(ads.ctas).sort(function(a, b){ return ads.ctas[b] - ads.ctas[a]; }).slice(0, 25).forEach(function(c){
-        var p = c.split('|'), vues = ads.pages[p[0]] ? ads.pages[p[0]].vue : 0;
-        L.push([p[1].replace(/-/g, ' '), nomPage(p[0]), ads.ctas[c], pctTxt(ads.ctas[c], vues)].join(' ; '));
+      L.push('', '== Les boutons cliqués (30 jours) ==', 'bouton ; page ; clics ; % des vues de la page');
+      Object.keys(tot.ctas).sort(function(a, b){ return tot.ctas[b] - tot.ctas[a]; }).slice(0, 25).forEach(function(c){
+        var p = c.split('|'), vues = tot.pages[p[0]] ? tot.pages[p[0]].vue : 0;
+        L.push([p[1].replace(/-/g, ' '), nomPage(p[0]), tot.ctas[c], pctTxt(tot.ctas[c], vues)].join(' ; '));
       });
-      L.push('', '== Les chemins des visiteurs (30 jours, pub) ==', 'chemin ; visites');
-      Object.keys(ads.chemins).filter(function(c){ return ads.chemins[c] > 0; }).sort(function(a, b){ return ads.chemins[b] - ads.chemins[a]; }).slice(0, 20).forEach(function(c){
-        L.push(cheminLisible(c).replace(/<[^>]+>/g, '').replace(/→/g, ' → ') + ' ; ' + ads.chemins[c]);
+      L.push('', '== Les chemins des visiteurs (30 jours) ==', 'chemin ; visites');
+      Object.keys(tot.chemins).filter(function(c){ return tot.chemins[c] > 0; }).sort(function(a, b){ return tot.chemins[b] - tot.chemins[a]; }).slice(0, 20).forEach(function(c){
+        L.push(cheminLisible(c).replace(/<[^>]+>/g, '').replace(/→/g, ' → ') + ' ; ' + tot.chemins[c]);
       });
-      L.push('', '== Jour par jour (30 jours, pub) ==', 'jour ; visites ; service choisi ; envoyés ; clics tél.');
-      d30.slice().reverse().forEach(function(d){ var o = ads.jours[d]; L.push([d, o.entree, o.f2, o.f4, o.tel].join(' ; ')); });
-      var tous = agreger(J, datesDepuis(62), { source: 'ads', app: 'tout', groupe: 'tout' });
-      L.push('', '== Tests A/B (visites venues de la pub, depuis le début du test) ==');
+      L.push('', '== Jour par jour (30 jours) ==', 'jour ; visites ; service choisi ; envoyés ; clics tél.');
+      d30.slice().reverse().forEach(function(d){ var o = tot.jours[d]; L.push([d, o.entree, o.f2, o.f4, o.tel].join(' ; ')); });
+      var tous = agreger(J, datesDepuis(62), { source: 'tout', app: 'tout', groupe: 'tout' });
+      L.push('', '== Tests A/B (toutes les visites, depuis le début du test) ==');
       var noms = Object.keys(tous.tests).filter(function(n){ return tous.tests[n].A.expo + tous.tests[n].B.expo > 0; });
       if (!noms.length) L.push('Aucun test.');
       noms.forEach(function(nom){
@@ -408,7 +389,7 @@
         g.lignes.concat(g.alertes.map(function(a){ return 'ALERTE : ' + a; })).forEach(function(l){ L.push('  ' + l); });
       });
       L.push('', 'Règles des tests : minimum ' + REGLES.visites + ' visites par version et ' + REGLES.jours + ' jours avant de trancher (plus, c’est mieux) ; verdict sur les contacts (formulaires + clics) à 95 % de chances ; ' + REGLES.max + ' jours maximum, puis on garde A.');
-      L.push('Repères de Léo : taux de conversion (formulaires ÷ visites) 3 % = le minimum pour être rentable (en dessous, il y a une fuite à chercher), 5 à 10 % = l’objectif, 10 % et plus = excellent. Test de page : ' + REGLES.clicsJour + ' clics par jour minimum sur le groupe d’annonces.');
+      L.push('Repères de Léo : taux de conversion (formulaires ÷ visites) 3 % = le minimum pour être rentable (en dessous, il y a une fuite à chercher), 5 à 10 % = l’objectif, 10 % et plus = excellent. Test de page : ' + REGLES.clicsJour + ' visites par jour minimum.');
       return L.join('\n');
     }
 

@@ -34,7 +34,7 @@ const translations = {
         "hero.subtitle": "Le siwak, aussi appelé miswak, est la brosse à dents naturelle utilisée traditionnellement depuis des siècles. Ce bâton de bois se mâche pour former une brosse et laisse une sensation de propreté et d'haleine fraîche. Livraison dans toute la Suisse : expédition sous 48h + 2–3 jours.",
         "hero.cta.order": "Commander maintenant →",
         "hero.cta.discover": "Découvrir le Siwak",
-        "hero.trust.shipping": "🚚 Expédition sous 48h + 2–3 jours",
+        "hero.trust.shipping": "🤝 Retrait gratuit à Genève · 🚚 Livraison en Suisse",
         "hero.trust.natural": "🌿 100 % Naturel",
         "hero.trust.ssl": "🔒 Paiement Twint ou Revolut",
         "hero.badge.float": "🌿 Un usage traditionnel depuis des siècles",
@@ -66,7 +66,7 @@ const translations = {
         "product3.image.alt": "Étui siwak vert mat de 21 cm, avec ses dimensions indiquées",
         
         "modal3.desc": "Un étui pour transporter votre siwak à l'abri de la poussière et de l'humidité. Pratique dans un sac, une poche ou une trousse de voyage.",
-        "modal3.shipping": "🚚 Frais de livraison Swiss Post · CHF 10.00 · expédition sous 48h + 2–3 jours",
+        "modal3.shipping": "🤝 Retrait gratuit aux Acacias, Genève · 🚚 Livraison Swiss Post CHF 10.00",
         "modal3.priceLabel": "Prix",
         "modal3.buy": "🛍 Acheter maintenant",
         "modal3.image.alt": "Étui de transport vert pour bâton de siwak, facile à ouvrir et fermer",
@@ -78,7 +78,7 @@ const translations = {
         "product4.image.alt": "Tube et boîte de dentifrice au siwak et au clou de girofle",
 
         "modal4.desc": "Dentifrice aux extraits de siwak et de clou de girofle, au goût chaud et épicé. Il s'utilise matin et soir avec votre brosse à dents habituelle.",
-        "modal4.shipping": "🚚 Frais de livraison Swiss Post · CHF 10.00 · expédition sous 48h + 2–3 jours",
+        "modal4.shipping": "🤝 Retrait gratuit aux Acacias, Genève · 🚚 Livraison Swiss Post CHF 10.00",
         "modal4.priceLabel": "Prix",
         "modal4.buy": "🛍 Acheter maintenant",
 
@@ -89,13 +89,13 @@ const translations = {
         "product5.image.alt": "Tube et boîte de dentifrice noir au siwak et au charbon actif",
 
         "modal5.desc": "Dentifrice noir au charbon actif et aux extraits de siwak. Une alternative originale, pour un brossage qui laisse une sensation de bouche nette.",
-        "modal5.shipping": "🚚 Frais de livraison Swiss Post · CHF 10.00 · expédition sous 48h + 2–3 jours",
+        "modal5.shipping": "🤝 Retrait gratuit aux Acacias, Genève · 🚚 Livraison Swiss Post CHF 10.00",
         "modal5.priceLabel": "Prix",
         "modal5.buy": "🛍 Acheter maintenant",
 
         /* ── INDEX : POPUP PRODUIT 1 ── */
         "modal1.desc": "Bâton de siwak (ou miswak) taillé dans la racine de Salvadora persica, récolté à la main au Pakistan. Il s'utilise sans eau ni dentifrice, où que vous soyez.",
-        "modal1.shipping": "🚚 Frais de livraison Swiss Post · CHF 10.00 · expédition sous 48h + 2–3 jours",
+        "modal1.shipping": "🤝 Retrait gratuit aux Acacias, Genève · 🚚 Livraison Swiss Post CHF 10.00",
         "modal1.priceLabel": "Prix",
         "modal1.buy": "🛍 Acheter maintenant",
 
@@ -129,7 +129,7 @@ const translations = {
         "review3.name": "Inès",
         "review3.location": "Zürich · Avril 2026",
         "review3.tag": "Kit Hygiène",
-        "stats.reviews": "Année d'usage ancestral",
+        "stats.reviews": "Années d'usage ancestral",
         "stats.delivery": "Expédition",
 
         /* ── INDEX : FAQ ── */
@@ -606,7 +606,7 @@ const translations = {
         "hero.subtitle": "Siwak, also called miswak, is the natural toothbrush used traditionally for centuries. You chew the wooden stick until it forms a brush, for a feeling of cleanliness and fresh breath. Delivery across Switzerland: dispatched within 48h + 2–3 days.",
         "hero.cta.order": "Order now →",
         "hero.cta.discover": "Discover Siwak",
-        "hero.trust.shipping": "🚚 Shipped within 48h + 2–3 days",
+        "hero.trust.shipping": "🤝 Free pickup in Geneva · 🚚 Delivery in Switzerland",
         "hero.trust.natural": "🌿 100% Natural",
         "hero.trust.ssl": "🔒 Twint or Revolut payment",
         "hero.badge.float": "🌿 A traditional practice for centuries",
@@ -644,7 +644,7 @@ const translations = {
         "product4.image.alt": "Tube and box of siwak toothpaste with clove extract",
 
         "modal4.desc": "Toothpaste with siwak and clove extracts, with a warm, spicy taste. Use it morning and evening with your usual toothbrush.",
-        "modal4.shipping": "🚚 Swiss Post shipping fee · CHF 10.00 · shipped within 48h + 2–3 days",
+        "modal4.shipping": "🤝 Free pickup at Acacias, Geneva · 🚚 Swiss Post delivery CHF 10.00",
         "modal4.priceLabel": "Price",
         "modal4.buy": "🛍 Buy now",
 
@@ -655,19 +655,19 @@ const translations = {
         "product5.image.alt": "Tube and box of black siwak toothpaste with activated charcoal",
 
         "modal5.desc": "Black toothpaste with activated charcoal and siwak extracts. An original alternative, for brushing that leaves a clean-mouth feeling.",
-        "modal5.shipping": "🚚 Swiss Post shipping fee · CHF 10.00 · shipped within 48h + 2–3 days",
+        "modal5.shipping": "🤝 Free pickup at Acacias, Geneva · 🚚 Swiss Post delivery CHF 10.00",
         "modal5.priceLabel": "Price",
         "modal5.buy": "🛍 Buy now",
 
         "modal3.desc": "A case to carry your siwak protected from dust and moisture. Handy in a bag, a pocket or a travel kit.",
-        "modal3.shipping": "🚚 Swiss Post shipping fee · CHF 10.00 · shipped within 48h + 2–3 days",
+        "modal3.shipping": "🤝 Free pickup at Acacias, Geneva · 🚚 Swiss Post delivery CHF 10.00",
         "modal3.priceLabel": "Price",
         "modal3.buy": "🛍 Buy now",
         "modal3.image.alt": "Green travel case for a siwak stick, easy to open and close",
 
         /* ── INDEX : POPUP 1 ── */
         "modal1.desc": "A siwak (or miswak) stick cut from the root of Salvadora persica, hand-harvested in Pakistan. It is used without water or toothpaste, wherever you are.",
-        "modal1.shipping": "🚚 Swiss Post shipping fee · CHF 10.00 · shipped within 48h + 2–3 days",
+        "modal1.shipping": "🤝 Free pickup at Acacias, Geneva · 🚚 Swiss Post delivery CHF 10.00",
         "modal1.priceLabel": "Price",
         "modal1.buy": "🛍 Buy now",
 
@@ -702,7 +702,7 @@ const translations = {
         "review3.name": "Inès",
         "review3.location": "Zurich · April 2026",
         "review3.tag": "Hygiene Kit ",
-        "stats.reviews": "Year of traditional use",
+        "stats.reviews": "Years of traditional use",
         "stats.delivery": "Shipping",
 
         /* ── INDEX : FAQ ── */
@@ -1161,7 +1161,7 @@ const translations = {
         "hero.subtitle": "Siwak, auch Miswak genannt, ist die natürliche Zahnbürste, die seit Jahrhunderten traditionell verwendet wird. Der Holzstab wird gekaut, bis eine Bürste entsteht, und hinterlässt ein sauberes Gefühl und frischen Atem. Lieferung in die ganze Schweiz: Versand innerhalb von 48 Std. + 2–3 Tage.",
         "hero.cta.order": "Jetzt bestellen →",
         "hero.cta.discover": "Siwak entdecken",
-        "hero.trust.shipping": "🚚 Versand innerhalb von 48 Std. + 2–3 Tage",
+        "hero.trust.shipping": "🤝 Gratis-Abholung in Genf · 🚚 Lieferung schweizweit",
         "hero.trust.natural": "🌿 100 % Natürlich",
         "hero.trust.ssl": "🔒 Zahlung per Twint oder Revolut",
         "hero.badge.float": "🌿 Seit Jahrhunderten traditionell verwendet",
@@ -1199,7 +1199,7 @@ const translations = {
         "product4.image.alt": "Tube und Schachtel der Siwak-Zahnpasta mit Gewürznelke",
 
         "modal4.desc": "Zahnpasta mit Siwak- und Gewürznelkenextrakten, warm und würzig im Geschmack. Morgens und abends mit Ihrer gewohnten Zahnbürste verwenden.",
-        "modal4.shipping": "🚚 Versandkosten Swiss Post · CHF 10.00 · Versand innerhalb von 48 Std. + 2–3 Tage",
+        "modal4.shipping": "🤝 Kostenlose Abholung in Acacias, Genf · 🚚 Swiss Post Lieferung CHF 10.00",
         "modal4.priceLabel": "Preis",
         "modal4.buy": "🛍 Jetzt kaufen",
 
@@ -1210,19 +1210,19 @@ const translations = {
         "product5.image.alt": "Tube und Schachtel der schwarzen Siwak-Zahnpasta mit Aktivkohle",
 
         "modal5.desc": "Schwarze Zahnpasta mit Aktivkohle und Siwak-Extrakten. Eine originelle Alternative für ein sauberes Mundgefühl nach dem Putzen.",
-        "modal5.shipping": "🚚 Versandkosten Swiss Post · CHF 10.00 · Versand innerhalb von 48 Std. + 2–3 Tage",
+        "modal5.shipping": "🤝 Kostenlose Abholung in Acacias, Genf · 🚚 Swiss Post Lieferung CHF 10.00",
         "modal5.priceLabel": "Preis",
         "modal5.buy": "🛍 Jetzt kaufen",
 
         "modal3.desc": "Ein Etui, um Ihren Siwak geschützt vor Staub und Feuchtigkeit mitzunehmen. Praktisch in Tasche, Hosentasche oder Kulturbeutel.",
-        "modal3.shipping": "🚚 Versandkosten Swiss Post · CHF 10.00 · Versand innerhalb von 48 Std. + 2–3 Tage",
+        "modal3.shipping": "🤝 Kostenlose Abholung in Acacias, Genf · 🚚 Swiss Post Lieferung CHF 10.00",
         "modal3.priceLabel": "Preis",
         "modal3.buy": "🛍 Jetzt kaufen",
         "modal3.image.alt": "Grünes Reiseetui für den Siwak-Stab, leicht zu öffnen und zu schliessen",
 
         /* ── POPUP 1 ── */
         "modal1.desc": "Ein Siwak-Stab (auch Miswak genannt) aus der Wurzel von Salvadora persica, von Hand in Pakistan geerntet. Er wird ohne Wasser und Zahnpasta verwendet, wo immer Sie sind.",
-        "modal1.shipping": "🚚 Versandkosten Swiss Post · CHF 10.00 · Versand innerhalb von 48 Std. + 2–3 Tage",
+        "modal1.shipping": "🤝 Kostenlose Abholung in Acacias, Genf · 🚚 Swiss Post Lieferung CHF 10.00",
         "modal1.priceLabel": "Preis",
         "modal1.buy": "🛍 Jetzt kaufen",
 
