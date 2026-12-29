@@ -619,7 +619,7 @@ function renderProduct(p, lang) {
             seller: { '@type': 'Organization', name: 'SIVÀA Geneva' },
             shippingDetails: {
                 '@type': 'OfferShippingDetails',
-                shippingRate: { '@type': 'MonetaryAmount', value: '10.00', currency: 'CHF' },
+                shippingRate: { '@type': 'MonetaryAmount', value: '4.90', currency: 'CHF' },
                 shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CH' },
                 deliveryTime: {
                     '@type': 'ShippingDeliveryTime',
@@ -747,8 +747,8 @@ ${tail}`;
 
 /* ── Livraison & retrait ────────────────────────────────────── */
 const SHIP_META = {
-    fr: { title: 'Livraison & retrait — Siwak livré dans toute la Suisse | SIVÀA Geneva', desc: 'Livraison Swiss Post dans toute la Suisse (CHF 10, expédition sous 48h + 2–3 jours) ou retrait gratuit aux Acacias à Genève. Minimum CHF 15, paiement Twint ou Revolut.' },
-    de: { title: 'Versand & Abholung — Siwak-Lieferung in die ganze Schweiz | SIVÀA Geneva', desc: 'Versand mit Swiss Post in die ganze Schweiz (CHF 10, Versand innerhalb von 48 Std. + 2–3 Tage) oder kostenlose Abholung in Genf. Mindestbestellwert CHF 15, Zahlung mit Twint oder Revolut.' },
+    fr: { title: 'Livraison & retrait — Siwak livré dans toute la Suisse | SIVÀA Geneva', desc: 'Livraison Swiss Post dans toute la Suisse (CHF 4.90, offerte dès CHF 40, expédition sous 48h + 2–3 jours) ou retrait gratuit aux Acacias à Genève. Minimum CHF 15, paiement Twint ou Revolut.' },
+    de: { title: 'Versand & Abholung — Siwak-Lieferung in die ganze Schweiz | SIVÀA Geneva', desc: 'Versand mit Swiss Post in die ganze Schweiz (CHF 4.90, gratis ab CHF 40, Versand innerhalb von 48 Std. + 2–3 Tage) oder kostenlose Abholung in Genf. Mindestbestellwert CHF 15, Zahlung mit Twint oder Revolut.' },
 };
 function renderShip(lang) {
     const t = (k) => tr(lang, k);
