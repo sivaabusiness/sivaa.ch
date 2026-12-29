@@ -79,7 +79,7 @@ const translations = {
         "product3.image.alt": "Étui siwak vert mat de 21 cm, avec ses dimensions indiquées",
         
         "modal3.desc": "Un étui pour transporter votre siwak à l'abri de la poussière et de l'humidité. Pratique dans un sac, une poche ou une trousse de voyage.",
-        "modal3.shipping": "🤝 Retrait gratuit aux Acacias, Genève · 🚚 Livraison CHF 4.90, offerte dès CHF 40",
+        "modal3.shipping": "🤝 Retrait gratuit aux Acacias, Genève · 🚚 Livraison CHF 6.90, offerte dès CHF 40",
         "modal3.priceLabel": "Prix",
         "modal3.buy": "🛍 Acheter maintenant",
         "modal3.image.alt": "Étui de transport vert pour bâton de siwak, facile à ouvrir et fermer",
@@ -91,7 +91,7 @@ const translations = {
         "product4.image.alt": "Tube et boîte de dentifrice au siwak et au clou de girofle",
 
         "modal4.desc": "Dentifrice aux extraits de siwak et de clou de girofle, au goût chaud et épicé. Il s'utilise matin et soir avec votre brosse à dents habituelle.",
-        "modal4.shipping": "🤝 Retrait gratuit aux Acacias, Genève · 🚚 Livraison CHF 4.90, offerte dès CHF 40",
+        "modal4.shipping": "🤝 Retrait gratuit aux Acacias, Genève · 🚚 Livraison CHF 6.90, offerte dès CHF 40",
         "modal4.priceLabel": "Prix",
         "modal4.buy": "🛍 Acheter maintenant",
 
@@ -102,13 +102,13 @@ const translations = {
         "product5.image.alt": "Tube et boîte de dentifrice noir au siwak et au charbon actif",
 
         "modal5.desc": "Dentifrice noir au charbon actif et aux extraits de siwak. Une alternative originale, pour un brossage qui laisse une sensation de bouche nette.",
-        "modal5.shipping": "🤝 Retrait gratuit aux Acacias, Genève · 🚚 Livraison CHF 4.90, offerte dès CHF 40",
+        "modal5.shipping": "🤝 Retrait gratuit aux Acacias, Genève · 🚚 Livraison CHF 6.90, offerte dès CHF 40",
         "modal5.priceLabel": "Prix",
         "modal5.buy": "🛍 Acheter maintenant",
 
         /* ── INDEX : POPUP PRODUIT 1 ── */
         "modal1.desc": "Bâton de siwak (ou miswak) taillé dans la racine de Salvadora persica, récolté à la main au Pakistan. Il s'utilise sans eau ni dentifrice, où que vous soyez.",
-        "modal1.shipping": "🤝 Retrait gratuit aux Acacias, Genève · 🚚 Livraison CHF 4.90, offerte dès CHF 40",
+        "modal1.shipping": "🤝 Retrait gratuit aux Acacias, Genève · 🚚 Livraison CHF 6.90, offerte dès CHF 40",
         "modal1.priceLabel": "Prix",
         "modal1.buy": "🛍 Acheter maintenant",
 
@@ -400,7 +400,7 @@ const translations = {
         "pp.bundle.title": "Prix dégressif",
         "pp.whatsapp": "Une question ? WhatsApp",
         "pp.delivery.title": "Livraison & retrait",
-        "pp.delivery.text": "Retrait gratuit aux Acacias, à deux pas de Plainpalais, sur rendez-vous. Partout ailleurs en Suisse, Swiss Post livre à Lausanne, Berne, Bâle ou Zurich en 2 à 3 jours ouvrés, après une expédition sous 48 h (CHF 4.90, offerte dès CHF 40 d'articles).",
+        "pp.delivery.text": "Retrait gratuit aux Acacias, à deux pas de Plainpalais, sur rendez-vous. Partout ailleurs en Suisse, Swiss Post livre à Lausanne, Berne, Bâle ou Zurich en 2 à 3 jours ouvrés, après une expédition sous 48 h (CHF 6.90, offerte dès CHF 40 d'articles).",
         "pp.delivery.link": "Voir le lieu de retrait →",
         "pp.related.title": "Vous aimerez aussi",
         "pp.related.see": "Voir le produit →",
@@ -409,7 +409,7 @@ const translations = {
         "ship.title": "Livraison & retrait",
         "ship.intro": "Vos produits SIVÀA sont expédiés par Swiss Post partout en Suisse, ou vous les récupérez gratuitement en main propre à Genève. Voici tout ce qu'il faut savoir avant de commander.",
         "ship.post.title": "Livraison Swiss Post dans toute la Suisse",
-        "ship.post.text": "Frais de port : <strong>CHF 4.90, offerts dès CHF 40 d'articles</strong> (CHF 3.90 avec le Rituel complet). Votre colis est expédié <strong>sous 48h</strong> après réception du paiement, puis livré en <strong>2 à 3 jours ouvrés</strong>. Le tarif et les délais sont les mêmes partout en Suisse : Genève, Carouge, Lancy, Nyon, Lausanne, Fribourg, Berne, Bâle, Zurich ou ailleurs.",
+        "ship.post.text": "Frais de port : <strong>CHF 6.90, offerts dès CHF 40 d'articles</strong> (CHF 3.90 avec le Rituel complet). Votre colis est expédié <strong>sous 48h</strong> après réception du paiement, puis livré en <strong>2 à 3 jours ouvrés</strong>. Le tarif et les délais sont les mêmes partout en Suisse : Genève, Carouge, Lancy, Nyon, Lausanne, Fribourg, Berne, Bâle, Zurich ou ailleurs.",
         "ship.pickup.title": "Retrait gratuit aux Acacias (Genève)",
         "ship.pickup.text": "Vous êtes à Genève ? Choisissez le <strong>retrait en main propre, gratuit</strong>, aux Acacias (Quai des Vernets 11, 1227 Genève), à deux pas de Plainpalais et de Carouge. Après votre commande, je vous contacte sur WhatsApp pour fixer l'heure et le lieu exact du retrait.",
         "ship.min.title": "Minimum de commande",
@@ -564,7 +564,7 @@ const translations = {
         "contact.info.atelier.label": "Lieu de retrait",
         "contact.info.atelier.value": "Quai des Vernets 11, 1227 Genève, Suisse",
         "contact.info.delivery.label": "Livraison",
-        "contact.info.delivery.value": "Swiss Post · 2–3 jours ouvrés, CHF 4.90, offerte dès CHF 40 · toute la Suisse",
+        "contact.info.delivery.value": "Swiss Post · 2–3 jours ouvrés, CHF 6.90, offerte dès CHF 40 · toute la Suisse",
         "contact.info.returns.label": "Retours",
         "contact.info.returns.value": "14 jours sans justification, échange ou remboursement",
         "contact.order.note": "Vous avez passé commande ?",
@@ -674,7 +674,7 @@ const translations = {
         "product4.image.alt": "Tube and box of siwak toothpaste with clove extract",
 
         "modal4.desc": "Toothpaste with siwak and clove extracts, with a warm, spicy taste. Use it morning and evening with your usual toothbrush.",
-        "modal4.shipping": "🤝 Free pickup at Acacias, Geneva · 🚚 Delivery CHF 4.90, free from CHF 40",
+        "modal4.shipping": "🤝 Free pickup at Acacias, Geneva · 🚚 Delivery CHF 6.90, free from CHF 40",
         "modal4.priceLabel": "Price",
         "modal4.buy": "🛍 Buy now",
 
@@ -685,19 +685,19 @@ const translations = {
         "product5.image.alt": "Tube and box of black siwak toothpaste with activated charcoal",
 
         "modal5.desc": "Black toothpaste with activated charcoal and siwak extracts. An original alternative, for brushing that leaves a clean-mouth feeling.",
-        "modal5.shipping": "🤝 Free pickup at Acacias, Geneva · 🚚 Delivery CHF 4.90, free from CHF 40",
+        "modal5.shipping": "🤝 Free pickup at Acacias, Geneva · 🚚 Delivery CHF 6.90, free from CHF 40",
         "modal5.priceLabel": "Price",
         "modal5.buy": "🛍 Buy now",
 
         "modal3.desc": "A case to carry your siwak protected from dust and moisture. Handy in a bag, a pocket or a travel kit.",
-        "modal3.shipping": "🤝 Free pickup at Acacias, Geneva · 🚚 Delivery CHF 4.90, free from CHF 40",
+        "modal3.shipping": "🤝 Free pickup at Acacias, Geneva · 🚚 Delivery CHF 6.90, free from CHF 40",
         "modal3.priceLabel": "Price",
         "modal3.buy": "🛍 Buy now",
         "modal3.image.alt": "Green travel case for a siwak stick, easy to open and close",
 
         /* ── INDEX : POPUP 1 ── */
         "modal1.desc": "A siwak (or miswak) stick cut from the root of Salvadora persica, hand-harvested in Pakistan. It is used without water or toothpaste, wherever you are.",
-        "modal1.shipping": "🤝 Free pickup at Acacias, Geneva · 🚚 Delivery CHF 4.90, free from CHF 40",
+        "modal1.shipping": "🤝 Free pickup at Acacias, Geneva · 🚚 Delivery CHF 6.90, free from CHF 40",
         "modal1.priceLabel": "Price",
         "modal1.buy": "🛍 Buy now",
 
@@ -990,7 +990,7 @@ const translations = {
         "pp.bundle.title": "Volume pricing",
         "pp.whatsapp": "Questions? WhatsApp",
         "pp.delivery.title": "Delivery & pickup",
-        "pp.delivery.text": "Free pickup at Acacias, a short walk from Plainpalais, by appointment. Everywhere else in Switzerland, Swiss Post delivers to Lausanne, Bern, Basel or Zurich in 2 to 3 business days, after dispatch within 48h (CHF 4.90, free from CHF 40 of items).",
+        "pp.delivery.text": "Free pickup at Acacias, a short walk from Plainpalais, by appointment. Everywhere else in Switzerland, Swiss Post delivers to Lausanne, Bern, Basel or Zurich in 2 to 3 business days, after dispatch within 48h (CHF 6.90, free from CHF 40 of items).",
         "pp.delivery.link": "See the pickup point →",
         "pp.related.title": "You may also like",
         "pp.related.see": "View product →",
@@ -999,7 +999,7 @@ const translations = {
         "ship.title": "Delivery & pickup",
         "ship.intro": "Your SIVÀA products are shipped by Swiss Post anywhere in Switzerland, or you can collect them for free in person in Geneva. Here is everything you need to know before ordering.",
         "ship.post.title": "Swiss Post delivery across Switzerland",
-        "ship.post.text": "Shipping fee: <strong>CHF 4.90, free from CHF 40 of items</strong> (CHF 3.90 with the Complete Ritual). Your parcel is dispatched <strong>within 48h</strong> of receiving payment, then delivered in <strong>2 to 3 business days</strong>. The price and delivery times are the same everywhere in Switzerland: Geneva, Carouge, Lancy, Nyon, Lausanne, Fribourg, Bern, Basel, Zurich and beyond.",
+        "ship.post.text": "Shipping fee: <strong>CHF 6.90, free from CHF 40 of items</strong> (CHF 3.90 with the Complete Ritual). Your parcel is dispatched <strong>within 48h</strong> of receiving payment, then delivered in <strong>2 to 3 business days</strong>. The price and delivery times are the same everywhere in Switzerland: Geneva, Carouge, Lancy, Nyon, Lausanne, Fribourg, Bern, Basel, Zurich and beyond.",
         "ship.pickup.title": "Free pickup at Acacias (Geneva)",
         "ship.pickup.text": "In Geneva? Choose <strong>free in-person pickup</strong> at Acacias (Quai des Vernets 11, 1227 Geneva), a short walk from Plainpalais and Carouge. After you order, I'll contact you on WhatsApp to set the time and exact place of pickup.",
         "ship.min.title": "Minimum order",
@@ -1136,7 +1136,7 @@ const translations = {
         "contact.info.atelier.label": "Pickup point",
         "contact.info.atelier.value": "Quai des Vernets 11, 1227 Geneva, Switzerland",
         "contact.info.delivery.label": "Delivery",
-        "contact.info.delivery.value": "Swiss Post · 2–3 business days, CHF 4.90, free from CHF 40 · all of Switzerland",
+        "contact.info.delivery.value": "Swiss Post · 2–3 business days, CHF 6.90, free from CHF 40 · all of Switzerland",
         "contact.info.returns.label": "Returns",
         "contact.info.returns.value": "14 days no-questions-asked, exchange or refund",
         "contact.order.note": "Already placed an order?",
@@ -1246,7 +1246,7 @@ const translations = {
         "product4.image.alt": "Tube und Schachtel der Siwak-Zahnpasta mit Gewürznelke",
 
         "modal4.desc": "Zahnpasta mit Siwak- und Gewürznelkenextrakten, warm und würzig im Geschmack. Morgens und abends mit Ihrer gewohnten Zahnbürste verwenden.",
-        "modal4.shipping": "🤝 Kostenlose Abholung in Acacias, Genf · 🚚 Lieferung CHF 4.90, gratis ab CHF 40",
+        "modal4.shipping": "🤝 Kostenlose Abholung in Acacias, Genf · 🚚 Lieferung CHF 6.90, gratis ab CHF 40",
         "modal4.priceLabel": "Preis",
         "modal4.buy": "🛍 Jetzt kaufen",
 
@@ -1257,19 +1257,19 @@ const translations = {
         "product5.image.alt": "Tube und Schachtel der schwarzen Siwak-Zahnpasta mit Aktivkohle",
 
         "modal5.desc": "Schwarze Zahnpasta mit Aktivkohle und Siwak-Extrakten. Eine originelle Alternative für ein sauberes Mundgefühl nach dem Putzen.",
-        "modal5.shipping": "🤝 Kostenlose Abholung in Acacias, Genf · 🚚 Lieferung CHF 4.90, gratis ab CHF 40",
+        "modal5.shipping": "🤝 Kostenlose Abholung in Acacias, Genf · 🚚 Lieferung CHF 6.90, gratis ab CHF 40",
         "modal5.priceLabel": "Preis",
         "modal5.buy": "🛍 Jetzt kaufen",
 
         "modal3.desc": "Ein Etui, um Ihren Siwak geschützt vor Staub und Feuchtigkeit mitzunehmen. Praktisch in Tasche, Hosentasche oder Kulturbeutel.",
-        "modal3.shipping": "🤝 Kostenlose Abholung in Acacias, Genf · 🚚 Lieferung CHF 4.90, gratis ab CHF 40",
+        "modal3.shipping": "🤝 Kostenlose Abholung in Acacias, Genf · 🚚 Lieferung CHF 6.90, gratis ab CHF 40",
         "modal3.priceLabel": "Preis",
         "modal3.buy": "🛍 Jetzt kaufen",
         "modal3.image.alt": "Grünes Reiseetui für den Siwak-Stab, leicht zu öffnen und zu schliessen",
 
         /* ── POPUP 1 ── */
         "modal1.desc": "Ein Siwak-Stab (auch Miswak genannt) aus der Wurzel von Salvadora persica, von Hand in Pakistan geerntet. Er wird ohne Wasser und Zahnpasta verwendet, wo immer Sie sind.",
-        "modal1.shipping": "🤝 Kostenlose Abholung in Acacias, Genf · 🚚 Lieferung CHF 4.90, gratis ab CHF 40",
+        "modal1.shipping": "🤝 Kostenlose Abholung in Acacias, Genf · 🚚 Lieferung CHF 6.90, gratis ab CHF 40",
         "modal1.priceLabel": "Preis",
         "modal1.buy": "🛍 Jetzt kaufen",
 
@@ -1564,7 +1564,7 @@ const translations = {
         "pp.bundle.title": "Staffelpreise",
         "pp.whatsapp": "Fragen? WhatsApp",
         "pp.delivery.title": "Versand & Abholung",
-        "pp.delivery.text": "Sie wohnen in Zürich oder Basel? Swiss Post liefert in 2 bis 3 Werktagen, nach Versand innerhalb von 48 Std. (CHF 4.90, gratis ab CHF 40 Warenwert), auch nach Bern, Luzern oder Lausanne. In Genf holen Sie Ihre Bestellung kostenlos in Acacias ab, nahe Plainpalais, nach Vereinbarung.",
+        "pp.delivery.text": "Sie wohnen in Zürich oder Basel? Swiss Post liefert in 2 bis 3 Werktagen, nach Versand innerhalb von 48 Std. (CHF 6.90, gratis ab CHF 40 Warenwert), auch nach Bern, Luzern oder Lausanne. In Genf holen Sie Ihre Bestellung kostenlos in Acacias ab, nahe Plainpalais, nach Vereinbarung.",
         "pp.delivery.link": "Abholort ansehen →",
         "pp.related.title": "Das könnte Ihnen auch gefallen",
         "pp.related.see": "Zum Produkt →",
@@ -1573,7 +1573,7 @@ const translations = {
         "ship.title": "Versand & Abholung",
         "ship.intro": "Ihre SIVÀA-Produkte werden mit Swiss Post in die ganze Schweiz verschickt, oder Sie holen sie kostenlos persönlich in Genf ab. Hier finden Sie alles, was Sie vor der Bestellung wissen müssen.",
         "ship.post.title": "Versand mit Swiss Post in die ganze Schweiz",
-        "ship.post.text": "Versandkosten: <strong>CHF 4.90, gratis ab CHF 40 Warenwert</strong> (CHF 3.90 mit dem Komplett-Ritual). Ihr Paket wird <strong>innerhalb von 48 Std.</strong> nach Zahlungseingang verschickt und in <strong>2 bis 3 Werktagen</strong> zugestellt. Preis und Lieferzeit sind in der ganzen Schweiz gleich: Zürich, Basel, Bern, Luzern, St. Gallen, Winterthur, Freiburg, Lausanne, Genf und überall sonst.",
+        "ship.post.text": "Versandkosten: <strong>CHF 6.90, gratis ab CHF 40 Warenwert</strong> (CHF 3.90 mit dem Komplett-Ritual). Ihr Paket wird <strong>innerhalb von 48 Std.</strong> nach Zahlungseingang verschickt und in <strong>2 bis 3 Werktagen</strong> zugestellt. Preis und Lieferzeit sind in der ganzen Schweiz gleich: Zürich, Basel, Bern, Luzern, St. Gallen, Winterthur, Freiburg, Lausanne, Genf und überall sonst.",
         "ship.pickup.title": "Kostenlose Abholung in Acacias (Genf)",
         "ship.pickup.text": "Sie sind in Genf? Wählen Sie die <strong>kostenlose persönliche Abholung</strong> in Acacias (Quai des Vernets 11, 1227 Genf), nur wenige Schritte von Plainpalais und Carouge entfernt. Nach Ihrer Bestellung kontaktiere ich Sie per WhatsApp, um Zeit und genauen Ort der Abholung festzulegen.",
         "ship.min.title": "Mindestbestellwert",
@@ -1710,7 +1710,7 @@ const translations = {
         "contact.info.atelier.label": "Abholort",
         "contact.info.atelier.value": "Quai des Vernets 11, 1227 Genf, Schweiz",
         "contact.info.delivery.label": "Lieferung",
-        "contact.info.delivery.value": "Swiss Post · 2–3 Werktage, CHF 4.90, gratis ab CHF 40 · ganze Schweiz",
+        "contact.info.delivery.value": "Swiss Post · 2–3 Werktage, CHF 6.90, gratis ab CHF 40 · ganze Schweiz",
         "contact.info.returns.label": "Rückgabe",
         "contact.info.returns.value": "14 Tage ohne Begründung, Umtausch oder Rückerstattung",
         "contact.order.note": "Haben Sie bestellt?",

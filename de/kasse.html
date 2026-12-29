@@ -245,7 +245,7 @@
                     </label>
                     <label class="mode-option">
                         <input type="radio" name="delivery-mode" value="livraison" onchange="setDeliveryMode(this.value)">
-                        <div><strong><b data-i18n="mode_delivery">Lieferung Swiss Post</b> <b id="feeTag">(+ CHF 4.90)</b></strong><span data-i18n="mode_delivery_sub">Versand innerhalb von 48 Std., Lieferung in 2–3 Werktagen</span></div>
+                        <div><strong><b data-i18n="mode_delivery">Lieferung Swiss Post</b> <b id="feeTag">(+ CHF 6.90)</b></strong><span data-i18n="mode_delivery_sub">Versand innerhalb von 48 Std., Lieferung in 2–3 Werktagen</span></div>
                     </label>
                 </div>
                 <p class="pickup-note" id="pickup-note" data-i18n="pickup_note">Tag und Uhrzeit vereinbaren wir direkt nach Ihrer Bestellung per WhatsApp.</p>
@@ -388,7 +388,7 @@
                 <p class="cart-hint" data-i18n="cart_hint">Bereits beim Mindestbetrag von CHF 15: Mengen nach Wunsch anpassen.</p>
                 <p class="thickness-picker-mini-label" style="margin-top:0.75rem;" data-i18n="pack_label">Unsere Packs</p>
                 <div class="pack-chips">
-                    <button type="button" class="pack-chip" data-pack="decouverte" data-cta="pack-decouverte" onclick="choosePack('decouverte')"><strong data-i18n="pack_d">Entdecken</strong><span data-i18n="pack_d_sub">3 Stäbe</span><b>CHF 15 · 19.90 <i data-i18n="pack_delivered">geliefert</i></b></button>
+                    <button type="button" class="pack-chip" data-pack="decouverte" data-cta="pack-decouverte" onclick="choosePack('decouverte')"><strong data-i18n="pack_d">Entdecken</strong><span data-i18n="pack_d_sub">3 Stäbe</span><b>CHF 15 · 21.90 <i data-i18n="pack_delivered">geliefert</i></b></button>
                     <button type="button" class="pack-chip" data-pack="rituel" data-cta="pack-rituel" onclick="choosePack('rituel')"><strong data-i18n="pack_r">Komplett-Ritual</strong><span data-i18n="pack_r_sub">3 Stäbe + Zahnpasta + Etui</span><b>CHF 31 · 34.90 <i data-i18n="pack_delivered">geliefert</i></b></button>
                 </div>
                 <div class="cart-item">
@@ -721,8 +721,8 @@
     }
 
     const PRICE = { allotogo: 6, siwak: 6, upsell: 6, girofle: 10, charbon: 10 };
-    // Livraison : CHF 4.90, CHF 3.90 avec le Rituel complet (3 bâtons + dentifrice + étui = 34.90 livré), offerte dès CHF 40 d'articles
-    const FEE = 4.9, PACK_FEE = 3.9, FREE_FROM = 40;
+    // Livraison : CHF 6.90, CHF 3.90 avec le Rituel complet (3 bâtons + dentifrice + étui = 34.90 livré), offerte dès CHF 40 d'articles
+    const FEE = 6.9, PACK_FEE = 3.9, FREE_FROM = 40;
     const PACKS = { decouverte: { siwak: 3 }, rituel: { siwak: 3, girofle: 1, upsell: 1 } };
     const hasRituel = () => QTY.siwak + QTY.allotogo >= 3 && QTY.girofle + QTY.charbon >= 1 && QTY.upsell >= 1 && !isPromoActive;
     const shippingFee = () => itemsTotal >= FREE_FROM ? 0 : hasRituel() ? PACK_FEE : FEE;
@@ -1120,7 +1120,7 @@ ${dateStr}`;
     });
 </script>
 <script>window.onSivaaLanguageChange = applyCheckoutLanguage;</script>
-<script src="/i18n.js?v=73bfaf2fef" defer=""></script>
+<script src="/i18n.js?v=bc48977875" defer=""></script>
 
 
 </body></html>
