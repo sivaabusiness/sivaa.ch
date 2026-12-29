@@ -19,5 +19,5 @@ Aucune.
 
 ## 1. couleurs (arrêté sans résultat)
 - **Début** : 29.12.2026. **Arrêt** : 29.12.2026, à la demande du propriétaire, pour remplacer la version B (jaune et orange vifs) par une version plus professionnelle.
-- **Résultat** : aucun, test trop court. Ne pas additionner ses chiffres à ceux du test 2.
+- **Résultat** : aucun, test trop court. Ne pas additionner ses chiffres à ceux du test 2. Masqué dans les statistiques (`TESTS_MASQUES` dans stats-vue.js).
 - **Mis en ligne en même temps, identique sur A et B** : panier prérempli à 15 CHF, téléphone obligatoire, commandes enregistrées dans /demandes, article « Siwak : quels résultats et en combien de temps ? ».

@@ -16,6 +16,7 @@
 (function(){
   'use strict';
   var REGLES = { visites: 50, jours: 7, confiance: 0.95, max: 42, clicsJour: 10 };
+  var TESTS_MASQUES = ['couleurs'];   // tests arrêtés, plus affichés (leurs visites restent dans les totaux) ; voir TESTS-AB.md
   var BASE = ['entree', 'vue', 'expo', 'bas', 'tel', 'f1', 'f2', 'f3', 'f4', 'ferr', 'duree', 'fin'];
 
   var CSS = [
@@ -120,7 +121,7 @@
         ajoute(r.pages[page], m, n);
         if (!r.groupes[grp]) r.groupes[grp] = zero();
         ajoute(r.groupes[grp], m, n);
-        if (test !== '-' && (ver === 'A' || ver === 'B')) {
+        if (test !== '-' && TESTS_MASQUES.indexOf(test) < 0 && (ver === 'A' || ver === 'B')) {
           if (!r.tests[test]) r.tests[test] = { A: zero(), B: zero(), jours: {}, mises: {} };
           ajoute(r.tests[test][ver], m, n);
           if (m === 'expo') r.tests[test].jours[d] = 1;
