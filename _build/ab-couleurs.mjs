@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   Test A/B « couleurs » : A = version sombre d'origine, B = version claire et colorée.
+   Test A/B « couleurs-pro » : A = version sombre d'origine, B = version claire et colorée.
    Une seule idée testée : la palette. Textes, photos, boutons et mise en page sont identiques.
 
    Dernière étape de build-pages.mjs. Dans chaque page publique, écrit un bloc <!-- AB:couleurs -->
@@ -15,24 +15,24 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const ETAT = 'test';
-const TEST = 'couleurs';
+const TEST = 'couleurs-pro';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const V = 'html[data-variante="B"]';
-const CTA = '#c8410b', CTA_HOVER = '#a83405';
+const CTA = '#b5461b', CTA_HOVER = '#943712';
 
-const VARS = { '--bg': '#fff9ec', '--surface-lowest': '#ffe9b0', '--surface-low': '#ffffff', '--surface-mid': '#fff4d9', '--surface-high': '#e9f6dd', '--surface-highest': '#dcefcb',
-    '--primary': '#14713a', '--primary-fixed': '#0f5a2d', '--primary-dim': '#cde8b9', '--secondary': '#2e7d4f', '--secondary-container': '#e3f4d3',
-    '--text': '#1d2b1a', '--text-variant': '#4a5845', '--outline': '#6f7a68', '--outline-variant': '#e6d9b5', '--dark-green': '#ffffff', '--danger': '#b3261e', '--danger-dim': '#fde4df' };
-const TEXTE = { '#9dd75a': '#14713a', '#b5e87a': '#0f5a2d', '#8db87a': '#2e7d4f', '#a3d480': '#14522b', '#d7e7d4': '#1d2b1a', '#c2c9b4': '#4a5845', '#c2d1bf': '#4a5845', '#8c9380': '#4a5845', '#8c9e89': '#4a5845',
-    '#858f7c': '#59664f', '#9ca3af': '#59664f', '#424939': '#8a9080', '#1e3700': '#ffffff', '#0a1f0c': '#ffffff', '#09160b': '#ffffff', '#ef8180': '#b3261e', '#f4a5a5': '#8c1d18', '#e05a5a': '#b3261e' };
-const FOND = { '#9dd75a': CTA, '#b7f473': CTA_HOVER, '#b5e87a': CTA_HOVER, '#09160b': '#fff9ec', '#051107': '#ffe9b0', '#0b1a0d': '#fff4d9', '#0d1c0f': '#ffe9b0', '#111f13': '#ffffff', '#152317': '#fff4d9', '#162518': '#fff4d9',
-    '#1c2e1e': '#e9f6dd', '#202d21': '#e9f6dd', '#223525': '#dcefcb', '#2a382b': '#e9f6dd', '#182d12': '#e3f4d3', '#27500a': '#cde8b9', '#2a3d1a': '#cde8b9', '#424939': '#d8c892', '#3d1a1a': '#fde4df' };
-const BORD = { '#9dd75a': '#14713a', '#424939': '#e6d9b5', '#2e3a2c': '#e6d9b5', '#111f13': '#ffffff', '#09160b': '#fff9ec' };
+const VARS = { '--bg': '#faf8f3', '--surface-lowest': '#eef2e9', '--surface-low': '#ffffff', '--surface-mid': '#f5f3ec', '--surface-high': '#eef2e9', '--surface-highest': '#e2eadb',
+    '--primary': '#1f5a3c', '--primary-fixed': '#17462e', '--primary-dim': '#dce7d5', '--secondary': '#3f6f55', '--secondary-container': '#e8efe3',
+    '--text': '#18241c', '--text-variant': '#4c584f', '--outline': '#6f7a68', '--outline-variant': '#dfe3d8', '--dark-green': '#ffffff', '--danger': '#b3261e', '--danger-dim': '#fde4df' };
+const TEXTE = { '#9dd75a': '#1f5a3c', '#b5e87a': '#17462e', '#8db87a': '#3f6f55', '#a3d480': '#17462e', '#d7e7d4': '#18241c', '#c2c9b4': '#4c584f', '#c2d1bf': '#4c584f', '#8c9380': '#4c584f', '#8c9e89': '#4c584f',
+    '#858f7c': '#5c675f', '#9ca3af': '#5c675f', '#424939': '#a3aca0', '#1e3700': '#ffffff', '#0a1f0c': '#ffffff', '#09160b': '#ffffff', '#ef8180': '#b3261e', '#f4a5a5': '#8c1d18', '#e05a5a': '#b3261e' };
+const FOND = { '#9dd75a': CTA, '#b7f473': CTA_HOVER, '#b5e87a': CTA_HOVER, '#09160b': '#faf8f3', '#051107': '#eef2e9', '#0b1a0d': '#f5f3ec', '#0d1c0f': '#eef2e9', '#111f13': '#ffffff', '#152317': '#f5f3ec', '#162518': '#f5f3ec',
+    '#1c2e1e': '#eef2e9', '#202d21': '#eef2e9', '#223525': '#e2eadb', '#2a382b': '#eef2e9', '#182d12': '#e8efe3', '#27500a': '#dce7d5', '#2a3d1a': '#dce7d5', '#424939': '#c9d0c2', '#3d1a1a': '#fde4df' };
+const BORD = { '#9dd75a': '#1f5a3c', '#424939': '#dfe3d8', '#2e3a2c': '#dfe3d8', '#111f13': '#ffffff', '#09160b': '#faf8f3' };
 /* rgba : « r,g,b » → couleur de B, l'opacité est gardée */
 const RGBA = {
-    fond: { '5,17,7': '255,249,236', '32,45,33': '233,246,221', '42,56,43': '205,232,185', '9,22,11': '255,249,236', '5,12,6': '60,42,8', '17,31,19': '255,214,102', '157,215,90': '20,113,58', '39,80,10': '205,232,185', '24,45,18': '227,244,211', '127,153,90': '20,113,58' },
-    bord: { '66,73,57': '196,170,96', '46,58,44': '196,170,96', '157,215,90': '20,113,58', '10,31,12': '255,255,255' },
-    ombre: { '0,0,0': '110,78,10', '9,22,11': '110,78,10', '157,215,90': '200,65,11' },
+    fond: { '5,17,7': '250,248,243', '32,45,33': '238,242,233', '42,56,43': '220,231,213', '9,22,11': '250,248,243', '5,12,6': '20,36,27', '17,31,19': '23,63,44', '157,215,90': '31,90,60', '39,80,10': '220,231,213', '24,45,18': '232,239,227', '127,153,90': '31,90,60' },
+    bord: { '66,73,57': '150,163,145', '46,58,44': '150,163,145', '157,215,90': '31,90,60', '10,31,12': '255,255,255' },
+    ombre: { '0,0,0': '24,46,33', '9,22,11': '24,46,33', '157,215,90': '24,46,33' },
 };
 const role = (p) => /shadow|filter/.test(p) ? 'ombre' : /^(border|outline)/.test(p) ? 'bord' : /^background/.test(p) ? 'fond' : /^(color|fill|stroke|accent-color|caret-color)$/.test(p) ? 'texte' : null;
 function valeur(p, v) {
@@ -78,22 +78,22 @@ function enLigne(html) {
 }
 /* Touches de couleur propres à B */
 const PLUS = `
-${V} [style*="rgb(215, 231, 212)"]{color:#1d2b1a!important}${V} [style*="rgb(194, 201, 180)"]{color:#4a5845!important}
-${V} body{background:#fff9ec}
-${V} section[style*="#051107,#09160b"]{background:linear-gradient(135deg,#ffd666,#fff1c9 45%,#ffc9ad)!important}
-${V} section[style*="90deg,#27500a"]{background:linear-gradient(90deg,#ffc53d,#ff9d6b)!important}
-${V} section[style*="90deg,#27500a"] .btn-primary{background:#14522b;color:#fff}
-${V} section[style*="90deg,#27500a"] *:not(.btn-primary){color:#1d2b1a!important}
-${V} .article-cta{background:linear-gradient(90deg,#ffc53d,#ff9d6b)}
-${V} .article-cta .btn-primary{background:#14522b;color:#fff}
-${V} .article-cta .label-sm,${V} .article-cta em.accent{color:#14522b!important}
-${V} .products-grid>article:nth-of-type(1){background:#e6f6d5}${V} .products-grid>article:nth-of-type(2){background:#ffefbd}${V} .products-grid>article:nth-of-type(3){background:#d9f1ee}
-${V} #dentifrice-girofle{background:#ffe0d1}${V} #dentifrice-charbon{background:#e9e4fb}
+${V} [style*="rgb(215, 231, 212)"]{color:#18241c!important}${V} [style*="rgb(194, 201, 180)"]{color:#4c584f!important}
+${V} body{background:#faf8f3}
+${V} section[style*="#051107,#09160b"]{background:linear-gradient(120deg,#faf8f3 20%,#e4ecdd)!important}
+${V} :is(section[style*="90deg,#27500a"],.article-cta){background:#173f2c!important}
+${V} :is(section[style*="90deg,#27500a"],.article-cta) :is(h2,p,span,em,[style]):not(.btn-primary){color:#f4f1e8!important}
+${V} .article-cta .article-cta-inner em.accent{color:#c9dfae!important}
+${V} footer{background:#173f2c!important;border-color:#173f2c!important}
+${V} footer :is(a,p,h3,h4,li,span,[style]){color:#d5dfd4!important;border-color:rgba(255,255,255,.16)!important}
+${V} footer :is(h3,h4,a:hover){color:#fff!important}
+${V} [style*="rgba(17, 31, 19"],${V} [style*="rgba(17, 31, 19"] :is(span,strong,p,div,[style]){color:#f4f1e8!important}
+${V} [style*="rgba(17, 31, 19"] [style*="background"]{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.3)!important}
+${V} .products-grid>article,${V} #dentifrice-girofle,${V} #dentifrice-charbon{background:#fff;box-shadow:0 1px 2px rgba(24,46,33,.06),0 10px 28px rgba(24,46,33,.07)}
 ${V} .product-img-wrap{background:#fff!important}
-${V} .order-summary{box-shadow:0 6px 24px rgba(110,78,10,.12)}
-${V} [style*="rgba(17, 31, 19"] span{color:#14522b!important}
-${V} .sivaa-blang-btn:not(.active){background:#e9f6dd;color:#1d2b1a}
-${V} .btn-confirm:disabled{color:#59664f}
+${V} .order-summary{box-shadow:0 1px 2px rgba(24,46,33,.06),0 10px 28px rgba(24,46,33,.08)}
+${V} .btn-confirm:disabled{color:#5c675f}
+${V} .sivaa-blang-btn:not(.active){background:#eef2e9;color:#18241c}
 `.replace(/\n/g, '');
 
 const TIRAGE = `(function(){var v;try{var q=/[?&]ab=([AB])(?:&|$)/.exec(location.search);v=q?q[1]:localStorage.getItem('ab-${TEST}');if(v!=='A'&&v!=='B')v=Math.random()<.5?'A':'B';localStorage.setItem('ab-${TEST}',v);sessionStorage.setItem('ab',JSON.stringify({t:'${TEST}',v:v}))}catch(e){v=v||'A'}document.documentElement.setAttribute('data-variante',v)})()`;
