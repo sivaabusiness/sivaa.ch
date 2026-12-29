@@ -16,7 +16,7 @@
 (function(){
   'use strict';
   var REGLES = { visites: 50, jours: 7, confiance: 0.95, max: 42, clicsJour: 10 };
-  var TESTS_MASQUES = ['couleurs'];   // tests arrêtés, plus affichés (leurs visites restent dans les totaux) ; voir TESTS-AB.md
+  var TESTS_MASQUES = ['couleurs', 'couleurs-pro'];   // tests arrêtés, plus affichés (leurs visites restent dans les totaux) ; voir TESTS-AB.md
   var BASE = ['entree', 'vue', 'expo', 'bas', 'tel', 'f1', 'f2', 'f3', 'f4', 'ferr', 'duree', 'fin'];
 
   var CSS = [

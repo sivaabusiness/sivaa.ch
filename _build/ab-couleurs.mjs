@@ -14,7 +14,7 @@
 ════════════════════════════════════════════════════════════════ */
 import fs from 'node:fs';
 import path from 'node:path';
-const ETAT = 'test';
+const ETAT = 'garder-b';
 const TEST = 'couleurs-pro';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const V = 'html[data-variante="B"]';
