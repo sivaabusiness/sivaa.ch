@@ -990,7 +990,7 @@ for (const key of HAND) {
     const dom = new JSDOM(srcFr[key]);
     const doc = dom.window.document;
     /* Articles qui n'existent qu'en français : pas de carte dans le journal allemand */
-    if (key === 'blog') doc.querySelectorAll('a[href*="siwak-ou-dentifrice.html"]').forEach((a) => a.closest('article.blog-card')?.remove());
+    if (key === 'blog') doc.querySelectorAll('a[href*="siwak-ou-dentifrice.html"], a[href*="siwak-resultats.html"]').forEach((a) => a.closest('article.blog-card')?.remove());
     let meta = key === 'home' ? HOME_DE : PAGE_DE[key];
     if (DE_TXT[key]) {
         const d = parseDe(path.join(import.meta.dirname, 'de', DE_TXT[key] + '.de.txt'));
@@ -1052,7 +1052,7 @@ for (const lang of ['fr', 'de']) {
 const PRIO = { home: ['weekly', '1.0'], checkout: ['weekly', '0.9'], blog: ['weekly', '0.8'], contact: ['monthly', '0.6'], ship: ['monthly', '0.7'], legal: ['yearly', '0.3'], privacy: ['yearly', '0.3'] };
 const entries = [];
 /* Articles qui n'existent qu'en français */
-const FR_ONLY = ['/siwak-ou-dentifrice.html'];
+const FR_ONLY = ['/siwak-ou-dentifrice.html', '/siwak-resultats.html'];
 for (const k of Object.keys(URLS)) for (const lang of ['fr', 'de']) {
     const [changefreq, priority] = PRIO[k] || (k.startsWith('a') ? ['monthly', '0.7'] : ['monthly', '0.9']);
     entries.push({ loc: SITE + URLS[k][lang], key: k, changefreq, priority: lang === 'de' && k === 'home' ? '0.9' : priority });
@@ -1067,3 +1067,12 @@ fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml);
 
 console.log('i18n.js?v=' + I18N_VER + '\nPages générées :\n  ' + written.join('\n  '));
 console.log('sitemap.xml : ' + (entries.length + FR_ONLY.length) + ' URL');
+
+/* Articles seulement en français : même version de i18n.js que les autres pages */
+for (const u of FR_ONLY) {
+    const f = path.join(ROOT, u);
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/i18n\.js\?v=[a-z0-9]+/g, 'i18n.js?v=' + I18N_VER));
+}
+
+/* ── Test A/B « couleurs » : toujours en dernier, sur les pages finies ── */
+await import('./ab-couleurs.mjs');

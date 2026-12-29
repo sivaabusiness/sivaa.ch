@@ -131,6 +131,7 @@
         .mode-options { display: grid; gap: 0.6rem; }
         /* Mobile : le panier avant le formulaire (on voit ce qu'on commande avant de confirmer) */
         @media (max-width: 1023px) { .checkout-grid { gap: 2rem; } .checkout-grid > :last-child { order: -1; } .order-summary { padding: 1.25rem; } }
+        .cart-hint { color: var(--text-variant); font-size: 0.78rem; line-height: 1.5; margin: 0.25rem 0 0.5rem; }
         .btn-add-min { display: none; width: 100%; padding: 0.8rem 1rem; border-radius: 0.5rem; border: 1px solid var(--primary); background: var(--secondary-container); color: var(--primary); font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.875rem; cursor: pointer; }
         .btn-add-min.show { display: block; }
         .order-summary .btn-add-min { margin-top: 0.75rem; }
@@ -202,7 +203,8 @@
     }
 </style>
 <style id="sivaa-a11y">.footer-col li a,.footer-bottom a,.footer-inner a{display:inline-block;padding:.3rem 0}.footer-col li a{font-size:.82rem}.warning-mandatory strong{color:#ef8180!important}@media (max-width:480px){.blog-card p,[data-i18n="info_note"],.warning-mandatory p{font-size:12px}}</style>
-</head>
+
+<!-- AB:couleurs --><meta name="ab-test" content="couleurs"><script>(function(){var v;try{var q=/[?&]ab=([AB])(?:&|$)/.exec(location.search);v=q?q[1]:localStorage.getItem('ab-couleurs');if(v!=='A'&&v!=='B')v=Math.random()<.5?'A':'B';localStorage.setItem('ab-couleurs',v);sessionStorage.setItem('ab',JSON.stringify({t:'couleurs',v:v}))}catch(e){v=v||'A'}document.documentElement.setAttribute('data-variante',v)})()</script><style id="ab-couleurs">html[data-variante="B"]{--bg:#fff9ec;--surface-lowest:#ffe9b0;--surface-low:#ffffff;--surface-mid:#fff4d9;--surface-high:#e9f6dd;--surface-highest:#dcefcb;--primary:#14713a;--primary-fixed:#0f5a2d;--primary-dim:#cde8b9;--secondary:#2e7d4f;--secondary-container:#e3f4d3;--text:#1d2b1a;--text-variant:#4a5845;--outline:#6f7a68;--outline-variant:#e6d9b5;--dark-green:#ffffff;--danger:#b3261e;--danger-dim:#fde4df;color-scheme:light}html[data-variante="B"] body{background:var(--bg);color:var(--text)}html[data-variante="B"] h1,html[data-variante="B"] h2,html[data-variante="B"] h3,html[data-variante="B"] h4{color:var(--text)}html[data-variante="B"] a{color:inherit}html[data-variante="B"] ::selection{background:#c8410b33;color:#1d2b1a}html[data-variante="B"] ::-webkit-scrollbar-track{background:#fff9ec}html[data-variante="B"] ::-webkit-scrollbar-thumb{background:#d8c892;border-radius:3px}html[data-variante="B"] em.accent{color:var(--primary)}html[data-variante="B"] nav{background:rgba(255,249,236,0.94);backdrop-filter:blur(20px);border-bottom:1px solid rgba(196,170,96,0.3)}html[data-variante="B"] .nav-logo span{color:var(--primary)}html[data-variante="B"] .nav-links a{color:var(--text-variant)}html[data-variante="B"] .nav-links a:hover{color:var(--text)}html[data-variante="B"] .nav-links .nav-cta{background:#c8410b;color:var(--dark-green);border-radius:.4rem}html[data-variante="B"] .nav-links .nav-cta:hover{background:#a83405;color:var(--dark-green)}html[data-variante="B"] .lang-btn{background:var(--surface-high);border:1px solid var(--outline-variant);color:var(--text-variant);border-radius:0.4rem}html[data-variante="B"] .lang-btn:hover{border-color:var(--outline);color:var(--text)}html[data-variante="B"] .lang-dropdown{background:var(--surface-high);border:1px solid var(--outline-variant);border-radius:0.5rem;box-shadow:0 12px 32px rgba(110,78,10,0.18)}html[data-variante="B"] .lang-opt{color:var(--text-variant)}html[data-variante="B"] .lang-opt:hover{background:var(--surface-highest);color:var(--text)}html[data-variante="B"] .lang-opt.active{color:var(--primary)}html[data-variante="B"] .page-header .label-sm{color:var(--primary)}html[data-variante="B"] .form-block-title{border-bottom:1px solid var(--outline-variant)}html[data-variante="B"] .form-group label{color:#59664f}html[data-variante="B"] .form-group input,html[data-variante="B"] .form-group select,html[data-variante="B"] .form-group textarea{background:var(--surface-low);border:1px solid var(--outline-variant);border-radius:0.5rem;color:var(--text);outline:none}html[data-variante="B"] .form-group input:focus,html[data-variante="B"] .form-group select:focus,html[data-variante="B"] .form-group textarea:focus{border-color:var(--primary)}html[data-variante="B"] .form-group input.input-invalid{border-color:var(--danger)}html[data-variante="B"] .field-error{color:var(--danger)}html[data-variante="B"] .form-group select option{background:var(--surface-mid)}html[data-variante="B"] .step-pay{background:var(--surface-mid);border-radius:0.5rem;border:1px solid var(--outline-variant)}html[data-variante="B"] .step-num{border-radius:50%;background:var(--primary-dim);border:1px solid rgba(20,113,58,0.3);color:var(--primary)}html[data-variante="B"] .step-pay-content p{color:var(--text)}html[data-variante="B"] .step-pay-content span{color:var(--text-variant)}html[data-variante="B"] .btn-pay{border-radius:0.5rem;border:none}html[data-variante="B"] .btn-pay-twint{background:#00b4e6;color:#04161f}html[data-variante="B"] .btn-pay-twint:hover{background:#00c9ff;box-shadow:0 4px 14px rgba(0,180,230,0.3)}html[data-variante="B"] .btn-pay-revolut{background:#191c33;color:#fff;border:1px solid #3d3f5c}html[data-variante="B"] .btn-pay-revolut:hover{background:#252a50;box-shadow:0 4px 14px rgba(110,78,10,0.18)}html[data-variante="B"] .upload-zone{border:2px dashed var(--outline-variant);border-radius:0.75rem}html[data-variante="B"] .upload-zone:hover{border-color:var(--outline);background:var(--surface-mid)}html[data-variante="B"] .upload-zone.has-file{border-color:var(--primary);background:var(--primary-dim)}html[data-variante="B"] .upload-text{color:var(--text-variant)}html[data-variante="B"] .upload-text strong{color:var(--primary)}html[data-variante="B"] .upload-filename{color:var(--primary)}html[data-variante="B"] .warning-mandatory{background:var(--danger-dim);border:1px solid rgba(224,90,90,0.3);border-radius:0.5rem}html[data-variante="B"] .warning-mandatory p{color:#8c1d18}html[data-variante="B"] .warning-mandatory strong{color:#b3261e}html[data-variante="B"] .btn-confirm{border-radius:0.5rem;border:none}html[data-variante="B"] .btn-confirm:disabled{background:var(--surface-highest);color:var(--outline);box-shadow:none}html[data-variante="B"] .btn-confirm:not(:disabled){background:#c8410b;color:var(--dark-green);box-shadow:0 0 28px rgba(200,65,11,0.18)}html[data-variante="B"] .btn-confirm:not(:disabled):hover{background:#a83405}html[data-variante="B"] .order-summary{background:var(--surface-low);border-radius:0.75rem}html[data-variante="B"] .cart-item{border-bottom:1px solid var(--outline-variant)}html[data-variante="B"] .cart-item:last-of-type{border-bottom:none}html[data-variante="B"] .cart-item-img{border-radius:0.5rem;background:var(--surface-mid)}html[data-variante="B"] .cart-item-name{color:var(--text)}html[data-variante="B"] .cart-item-sub{color:var(--text-variant)}html[data-variante="B"] .cart-item-price{color:var(--primary)}html[data-variante="B"] .thickness-picker-mini-label{color:#59664f}html[data-variante="B"] .thickness-mini-pill span{border-radius:9999px;border:1px solid var(--outline-variant);color:var(--text-variant)}html[data-variante="B"] .thickness-mini-pill input:checked + span{background:#c8410b;border-color:var(--primary);color:var(--dark-green)}html[data-variante="B"] .thickness-mini-pill input:focus-visible + span{outline:2px solid var(--primary);outline-offset:2px}html[data-variante="B"] .qty-ctrl{background:var(--surface-mid);border-radius:0.4rem}html[data-variante="B"] .qty-btn{background:none;border:none;color:var(--text-variant)}html[data-variante="B"] .qty-btn:hover{background:var(--surface-high);color:var(--primary)}html[data-variante="B"] .qty-val{color:var(--text)}html[data-variante="B"] .upsell-toggle{background:var(--surface-mid);border:1px solid var(--outline-variant);border-radius:0.5rem}html[data-variante="B"] .upsell-toggle:hover{border-color:var(--outline)}html[data-variante="B"] .upsell-toggle.active{border-color:var(--primary);background:var(--primary-dim)}html[data-variante="B"] .upsell-toggle input[type="checkbox"]{accent-color:var(--primary)}html[data-variante="B"] .upsell-label p{color:var(--text)}html[data-variante="B"] .upsell-label span{color:var(--text-variant)}html[data-variante="B"] .summary-divider{border:none;border-top:1px solid var(--outline-variant)}html[data-variante="B"] .cart-hint{color:var(--text-variant)}html[data-variante="B"] .btn-add-min{border-radius:0.5rem;border:1px solid var(--primary);background:var(--secondary-container);color:var(--primary)}html[data-variante="B"] .mode-option{border:1px solid var(--outline-variant);border-radius:0.75rem}html[data-variante="B"] .mode-option:has(input:checked){border-color:var(--primary);background:var(--secondary-container)}html[data-variante="B"] .mode-option input{accent-color:var(--primary)}html[data-variante="B"] .mode-option strong{color:var(--text)}html[data-variante="B"] .mode-option span{color:var(--text-variant)}html[data-variante="B"] .pickup-note{border-radius:0.75rem;background:var(--secondary-container);color:var(--text-variant)}html[data-variante="B"] .summary-line{color:var(--text-variant)}html[data-variante="B"] .summary-total .amt{color:var(--primary)}html[data-variante="B"] .promo-row input{background:var(--surface-mid);border:1px solid var(--outline-variant);border-radius:0.4rem;color:var(--text);outline:none}html[data-variante="B"] .promo-row input:focus{border-color:var(--primary)}html[data-variante="B"] .promo-row button{background:var(--surface-highest);color:var(--text-variant);border:none;border-radius:0.4rem}html[data-variante="B"] .promo-row button:hover{background:#c8410b;color:var(--dark-green)}html[data-variante="B"] .trust-chips{border-top:1px solid var(--outline-variant)}html[data-variante="B"] .trust-chip{color:var(--text-variant)}html[data-variante="B"] .trust-chip svg{color:var(--primary)}html[data-variante="B"] .toast{background:var(--surface-highest);border:1px solid var(--outline);color:var(--text);border-radius:0.75rem;box-shadow:0 8px 32px rgba(110,78,10,0.18)}html[data-variante="B"] .toast.success{border-color:rgba(20,113,58,0.4)}html[data-variante="B"] .toast.error{border-color:rgba(224,90,90,0.4)}html[data-variante="B"] .spinner{border:2px solid rgba(255,255,255,0.3);border-top-color:var(--dark-green);border-radius:50%}html[data-variante="B"] footer{background:var(--surface-lowest);border-top:1px solid rgba(196,170,96,0.3)}html[data-variante="B"] .footer-brand p{color:var(--text-variant)}html[data-variante="B"] .footer-col h4{color:var(--text)}html[data-variante="B"] .footer-col li a{color:var(--text-variant)}html[data-variante="B"] .footer-col li a:hover{color:var(--primary)}html[data-variante="B"] .footer-bottom{border-top:1px solid rgba(196,170,96,0.2)}html[data-variante="B"] .footer-bottom p,html[data-variante="B"] .footer-bottom a{color:#59664f}html[data-variante="B"] .footer-bottom a:hover{color:var(--primary)}html[data-variante="B"] .whatsapp-tooltip{background:var(--surface-highest);color:var(--text);border-radius:0.5rem;box-shadow:0 8px 32px rgba(110,78,10,0.18)}html[data-variante="B"] .whatsapp-btn{border-radius:50%;background:#25d366;border:none;box-shadow:0 4px 14px rgba(110,78,10,0.18)}html[data-variante="B"] .whatsapp-btn svg{fill:white}html[data-variante="B"] .warning-mandatory strong{color:#b3261e!important}html[data-variante="B"] .sivaa-lang-current{background:rgba(233,246,221,0.6);border:1px solid rgba(196,170,96,0.4);color:#1d2b1a;border-radius:.5rem}html[data-variante="B"] .sivaa-lang-current:hover{background:rgba(205,232,185,0.9);border-color:rgba(20,113,58,0.3)}html[data-variante="B"] .sivaa-lang-caret{color:#4a5845}html[data-variante="B"] .sivaa-lang-menu{background:#fff4d9;border:1px solid rgba(196,170,96,0.4);border-radius:.6rem;box-shadow:0 16px 48px rgba(110,78,10,0.18)}html[data-variante="B"] .sivaa-lang-item{border-radius:.4rem;color:#4a5845;background:transparent;border:none}html[data-variante="B"] .sivaa-lang-item:hover{background:rgba(205,232,185,0.8);color:#1d2b1a}html[data-variante="B"] .sivaa-lang-item.active{color:#14713a}html[data-variante="B"] .sivaa-mobile-cta{background:#c8410b;color:#ffffff;border-radius:.4rem}html[data-variante="B"] .sivaa-mobile-cta:hover{background:#a83405}html[data-variante="B"] #burger-btn{background:transparent;border:none;border-radius:.4rem;color:#1d2b1a}html[data-variante="B"] #burger-btn:hover{background:rgba(205,232,185,0.6)}html[data-variante="B"] #burger-overlay{background:rgba(255,249,236,0.97)}html[data-variante="B"] .sivaa-bh{border-bottom:1px solid rgba(196,170,96,0.25)}html[data-variante="B"] .sivaa-bh-logo{color:#1d2b1a}html[data-variante="B"] .sivaa-bh-logo span{color:#14713a}html[data-variante="B"] #sivaa-burger-close{background:transparent;border:none;color:#4a5845}html[data-variante="B"] #sivaa-burger-close:hover{color:#1d2b1a}html[data-variante="B"] .sivaa-bnav-link{color:#4a5845}html[data-variante="B"] .sivaa-bnav-link:hover,html[data-variante="B"] .sivaa-bnav-link:active{color:#1d2b1a}html[data-variante="B"] .sivaa-bcta{background:#c8410b;color:#ffffff;border-radius:.625rem}html[data-variante="B"] .sivaa-bcta:active{background:#a83405}html[data-variante="B"] .sivaa-blang{border-top:1px solid rgba(196,170,96,0.25)}html[data-variante="B"] .sivaa-blang-label{color:#4a5845}html[data-variante="B"] .sivaa-blang-btn{border-radius:.5rem;background:rgba(22,37,24,.8);border:1px solid rgba(196,170,96,0.35);color:#4a5845}html[data-variante="B"] .sivaa-blang-btn:hover,html[data-variante="B"] .sivaa-blang-btn:active{background:rgba(205,232,185,0.8);border-color:rgba(20,113,58,0.3);color:#1d2b1a}html[data-variante="B"] .sivaa-blang-btn.active{background:rgba(205,232,185,0.5);border-color:#14713a;color:#14713a}html[data-variante="B"] [style="font-family:'Newsreader',serif;font-size:1.4rem;font-weight:300;letter-spacing:0.12em;color:#d7e7d4;text-decoration:none;"]{color:#1d2b1a!important}html[data-variante="B"] [style="color:#9dd75a;font-size:0.9rem;letter-spacing:0.06em;"]{color:#14713a!important}html[data-variante="B"] [style="position: fixed; top: 4rem; left: 0; right: 0; z-index: 30; background: rgba(17, 31, 19, 0.9); border-bottom: 1px solid rgba(157,215,90,0.2); padding: 0.6rem 1rem; text-align: center; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);"]{background:rgba(255,214,102,0.94)!important;border-bottom:1px solid rgba(20,113,58,0.2)!important}html[data-variante="B"] [style="font-size: 0.75rem; color: #d7e7d4; margin: 0; display: flex; align-items: center; justify-content: center; gap: 0.4rem; flex-wrap: wrap;"]{color:#1d2b1a!important}html[data-variante="B"] [style="color:#9dd75a; font-weight: 600;"]{color:#14713a!important}html[data-variante="B"] [style="color:#424939;"]{color:#8a9080!important}html[data-variante="B"] [style="background: rgba(157,215,90,0.1); border: 1px solid rgba(157,215,90,0.3); color: #9dd75a; padding: 0.2rem 0.6rem; border-radius: 9999px; font-size: 0.65rem; margin-left: 0.25rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em;"]{background:rgba(20,113,58,0.1)!important;border:1px solid rgba(20,113,58,0.3)!important;color:#14713a!important}html[data-variante="B"] [style="color:#858f7c;font-size:0.75rem;"]{color:#59664f!important}html[data-variante="B"] [style="text-align:center;color:#858f7c;font-size:0.72rem;margin-top:0.75rem;"]{color:#59664f!important}html[data-variante="B"] [style="color:#858f7c;font-size:0.7rem;display:none;"]{color:#59664f!important}html[data-variante="B"] [style*="rgb(215, 231, 212)"]{color:#1d2b1a!important}html[data-variante="B"] [style*="rgb(194, 201, 180)"]{color:#4a5845!important}html[data-variante="B"] body{background:#fff9ec}html[data-variante="B"] section[style*="#051107,#09160b"]{background:linear-gradient(135deg,#ffd666,#fff1c9 45%,#ffc9ad)!important}html[data-variante="B"] section[style*="90deg,#27500a"]{background:linear-gradient(90deg,#ffc53d,#ff9d6b)!important}html[data-variante="B"] section[style*="90deg,#27500a"] .btn-primary{background:#14522b;color:#fff}html[data-variante="B"] section[style*="90deg,#27500a"] *:not(.btn-primary){color:#1d2b1a!important}html[data-variante="B"] .article-cta{background:linear-gradient(90deg,#ffc53d,#ff9d6b)}html[data-variante="B"] .article-cta .btn-primary{background:#14522b;color:#fff}html[data-variante="B"] .article-cta .label-sm,html[data-variante="B"] .article-cta em.accent{color:#14522b!important}html[data-variante="B"] .products-grid>article:nth-of-type(1){background:#e6f6d5}html[data-variante="B"] .products-grid>article:nth-of-type(2){background:#ffefbd}html[data-variante="B"] .products-grid>article:nth-of-type(3){background:#d9f1ee}html[data-variante="B"] #dentifrice-girofle{background:#ffe0d1}html[data-variante="B"] #dentifrice-charbon{background:#e9e4fb}html[data-variante="B"] .product-img-wrap{background:#fff!important}html[data-variante="B"] .order-summary{box-shadow:0 6px 24px rgba(110,78,10,.12)}html[data-variante="B"] [style*="rgba(17, 31, 19"] span{color:#14522b!important}html[data-variante="B"] .sivaa-blang-btn:not(.active){background:#e9f6dd;color:#1d2b1a}html[data-variante="B"] .btn-confirm:disabled{color:#59664f}</style><!-- /AB:couleurs --></head>
 <body>
 
 <nav>
@@ -261,7 +263,7 @@
                 </div>
                 <div class="form-row" style="margin-top:1rem;">
                     <div class="form-group">
-                        <label for="phone" data-i18n="form_phone">Telefon (optional)</label>
+                        <label for="phone" data-i18n="form_phone">Telefon (WhatsApp)</label>
                         <div style="display: flex; gap: 0.5rem;">
                             <select id="phone-prefix" aria-label="Ländervorwahl" onchange="checkFormLock()" style="width: auto; flex-shrink: 0; padding: 0.75rem 0.5rem;">
                                 <option value="+41">🇨🇭 +41</option>
@@ -269,7 +271,7 @@
                             </select>
                             <input type="tel" id="phone" autocomplete="tel-national" oninput="checkFormLock()" style="flex-grow: 1;">
                         </div>
-                        <p class="field-error" id="phone-error" data-i18n="error_phone">Ungültige Nummer (9 Ziffern nach der Vorwahl erwartet)</p>
+                        <p class="field-error" id="phone-error" data-i18n="error_phone">Ungültige Nummer (z.B. 79 123 45 67)</p>
                     </div>
                 </div>
             </div>
@@ -371,13 +373,13 @@
 
             <div id="lock-status" style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;font-size:0.75rem;color:var(--text-variant);">
                 <span id="lockIcon">🔒</span>
-                <span id="lockMsg" data-i18n="lock_pickup">Geben Sie Ihren Vornamen ein, um zu bestätigen</span>
+                <span id="lockMsg" data-i18n="lock_pickup">Geben Sie Vorname und Telefonnummer ein, um zu bestätigen</span>
             </div>
             <button type="button" class="btn-add-min" data-cta="completer-minimum" onclick="addToMinimum()"></button>
 
             <button type="button" class="btn-confirm" id="btnConfirm" data-cta="confirmer-commande" disabled="" onclick="submitOrder()">
                 <span id="btnLabel" data-i18n="btn_confirm">Bestellung bestätigen · CHF </span>
-                <span id="btnTotal">11.00</span>
+                <span id="btnTotal">15.00</span>
                 <div class="spinner" id="btnSpinner"></div>
                 <svg id="btnArrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
             </button>
@@ -396,6 +398,7 @@
         <div>
             <div class="order-summary">
                 <h3 aria-level="2" data-i18n="summary_title">Ihr Warenkorb</h3>
+                <p class="cart-hint" data-i18n="cart_hint">Bereits beim Mindestbetrag von CHF 15: Mengen nach Wunsch anpassen.</p>
                 <div class="cart-item">
                     <img width="1200" height="1200" class="cart-item-img" src="/baton-siwak-premium-480.webp" srcset="/baton-siwak-premium-480.webp 480w, /baton-siwak-premium-800.webp 800w, /baton-siwak-premium-1200.webp 1200w" sizes="96px" alt="SIVÀA Premium-Siwak-Stab in Verpackung, Artikel Ihrer Bestellung" data-i18n-alt="checkout.img.p1.alt">
                     <div class="cart-item-body">
@@ -420,11 +423,11 @@
                         </div>
                         <div class="qty-ctrl">
                             <button class="qty-btn" onclick="updateQty('siwak',-1)">−</button>
-                            <span class="qty-val" id="qty-siwak">1</span>
+                            <span class="qty-val" id="qty-siwak">2</span>
                             <button class="qty-btn" onclick="updateQty('siwak',1)">+</button>
                         </div>
                     </div>
-                    <span class="cart-item-price" id="price-siwak">CHF 6.00</span>
+                    <span class="cart-item-price" id="price-siwak">CHF 12.00</span>
                 </div>
                 <div class="cart-item">
                     <img width="804" height="742" class="cart-item-img" src="/allo-togo-batonnets-480.webp" srcset="/allo-togo-batonnets-480.webp 480w, /allo-togo-batonnets-800.webp 800w, /allo-togo-batonnets-804.webp 804w" sizes="96px" alt="Allo-Togo-Kaustäbe aus hellem Holz, Artikel Ihrer Bestellung" data-i18n-alt="checkout.img.p2.alt">
@@ -502,7 +505,7 @@
                 <p id="promo-feedback" style="font-size:0.72rem;margin-top:0.35rem;display:none;padding:0 0.25rem;"></p>
                 <hr class="summary-divider" style="margin-top:1.25rem;">
                 
-                <div class="summary-line"><span data-i18n="summary_subtotal">Zwischensumme</span><span id="subtotal">CHF 12.00</span></div>
+                <div class="summary-line"><span data-i18n="summary_subtotal">Zwischensumme</span><span id="subtotal">CHF 18.00</span></div>
                 
                 <div class="summary-line" id="volume-line" style="display:none;color:var(--primary);">
                     <span data-i18n="summary_volume">Mengenrabatt</span>
@@ -512,7 +515,7 @@
                 <div class="summary-line"><span id="shipping-label"><strong>Retrait aux Acacias</strong></span><span id="shipping-amount">CHF 0.00</span></div>
                 <div class="summary-line" id="promo-line" style="display:none;color:var(--primary);"><span data-i18n="summary_promo">Promo-Code (Etui gratis)</span><span id="promo-amount">− CHF 0.00</span></div>
                 <hr class="summary-divider">
-                <div class="summary-total"><span class="lbl" data-i18n="summary_total">Total</span><span class="amt" id="total-display">CHF 11.00</span></div>
+                <div class="summary-total"><span class="lbl" data-i18n="summary_total">Total</span><span class="amt" id="total-display">CHF 15.00</span></div>
                 <button type="button" class="btn-add-min" data-cta="completer-minimum" onclick="addToMinimum()"></button>
                 
                 <div class="trust-chips">
@@ -580,10 +583,11 @@
 
 <script>
     const T = {
+        cart_hint: { fr:"Déjà au minimum de CHF 15 : changez les quantités comme vous voulez.", en:"Already at the CHF 15 minimum: change the quantities as you like.", de:"Bereits beim Mindestbetrag von CHF 15: Mengen nach Wunsch anpassen." },
         order_success_nofile: { fr:"WhatsApp s'est ouvert avec votre commande déjà écrite. Il ne reste qu'à appuyer sur Envoyer : on fixe ensuite le rendez-vous dans la conversation.", en:"WhatsApp opened with your order already written. Just press Send: we then set the appointment in the chat.", de:"WhatsApp wurde mit Ihrer fertigen Bestellung geöffnet. Tippen Sie nur noch auf Senden: Den Termin vereinbaren wir im Chat." },
         twint_copied: { fr:"Numéro copié : collez-le dans votre app Twint", en:"Number copied: paste it into your Twint app", de:"Nummer kopiert: in Ihrer Twint-App einfügen" },
         add_min: { fr:"+ Ajouter {n} {quoi} · articles CHF {total}", en:"+ Add {n} {quoi} · items CHF {total}", de:"+ {n} {quoi} hinzufügen · Artikel CHF {total}" },
-        lock_pickup: { fr:"Indiquez votre prénom pour confirmer", en:"Enter your first name to confirm", de:"Geben Sie Ihren Vornamen ein, um zu bestätigen" },
+        lock_pickup: { fr:"Indiquez votre prénom et votre téléphone pour confirmer", en:"Enter your first name and phone number to confirm", de:"Geben Sie Vorname und Telefonnummer ein, um zu bestätigen" },
         form_note_pickup: { fr:"Quand seriez-vous disponible ? <span style=\"color:#858f7c;font-size:0.75rem;\">(optionnel)</span>", en:"When would you be available? <span style=\"color:#858f7c;font-size:0.75rem;\">(optional)</span>", de:"Wann hätten Sie Zeit? <span style=\"color:#858f7c;font-size:0.75rem;\">(optional)</span>" },
         proof_label_pickup: { fr:"Déjà payé ? Ajoutez votre capture (optionnel)", en:"Already paid? Add your screenshot (optional)", de:"Schon bezahlt? Screenshot hinzufügen (optional)" },
         payment_title_pickup: { fr:"Paiement", en:"Payment", de:"Zahlung" },
@@ -606,7 +610,7 @@
         upsell_name: { fr:"Étui de Protection Siwak", en:"Siwak Protective Case", de:"Siwak Schutzetui" },
         whatsapp_tip:    { fr:'Une question ? Je réponds vite 💬', en:'A question? I reply fast 💬', de:'Eine Frage? Ich antworte schnell 💬' },
         error_npa:       { fr:'Code postal suisse invalide (4 chiffres, ex. 1205)', en:'Invalid Swiss postal code (4 digits, e.g. 1205)', de:'Ungültige Schweizer Postleitzahl (4 Ziffern, z.B. 1205)' },
-        error_phone:     { fr:"Numéro invalide (9 chiffres attendus après l'indicatif)", en:'Invalid number (9 digits expected after the prefix)', de:'Ungültige Nummer (9 Ziffern nach der Vorwahl erwartet)' },
+        error_phone: { fr:"Numéro invalide (ex. 79 123 45 67)", en:"Invalid number (e.g. 79 123 45 67)", de:"Ungültige Nummer (z.B. 79 123 45 67)" },
         order_success_title: { fr:'Commande préparée !', en:'Order ready!', de:'Bestellung vorbereitet!' },
         order_success_body:  { fr:"WhatsApp s'est ouvert dans un nouvel onglet avec votre commande pré-remplie. N'oubliez pas de joindre votre preuve de paiement directement dans la conversation avant d'envoyer le message.", en:'WhatsApp opened in a new tab with your order pre-filled. Don\'t forget to attach your payment proof directly in the conversation before sending the message.', de:'WhatsApp wurde in einem neuen Tab mit Ihrer vorausgefüllten Bestellung geöffnet. Vergessen Sie nicht, Ihren Zahlungsbeleg direkt im Chat anzuhängen, bevor Sie die Nachricht senden.' },
         order_success_reopen: { fr:'Réouvrir WhatsApp', en:'Reopen WhatsApp', de:'WhatsApp erneut öffnen' },
@@ -625,7 +629,7 @@
         form_coords: { fr:"Vos coordonnées", en:"Your details", de:"Ihre Angaben" },
         form_firstname: { fr:"Prénom", en:"First name", de:"Vorname" },
         form_lastname: { fr:"Nom", en:"Last name", de:"Nachname" },
-        form_phone: { fr:"Téléphone (optionnel)", en:"Phone (optional)", de:"Telefon (optional)" },
+        form_phone: { fr:"Téléphone (WhatsApp)", en:"Phone (WhatsApp)", de:"Telefon (WhatsApp)" },
         form_shipping: { fr:"Adresse de livraison", en:"Delivery address", de:"Lieferadresse" },
         form_street: { fr:"Rue et numéro", en:"Street and number", de:"Strasse und Hausnummer" },
         form_zip: { fr:"NPA / Code postal", en:"Postcode", de:"PLZ / Postleitzahl" },
@@ -752,7 +756,7 @@
         document.getElementById('shipping-label').innerHTML = T[key][LANG] || T[key].fr;
         document.getElementById('shipping-amount').textContent = pickup ? 'CHF 0.00' : 'CHF ' + SHIPPING_FEE.toFixed(2);
     }
-    const QTY   = { allotogo: 1, siwak: 1, upsell: 0, girofle: 0, charbon: 0 };
+    const QTY   = { allotogo: 1, siwak: 2, upsell: 0, girofle: 0, charbon: 0 };
     
     let isPromoActive = false;
     let currentTotal = 0; 
@@ -859,7 +863,7 @@
         document.getElementById('btnTotal').textContent = totalVal.toFixed(2);
     }
 
-    const REQUIRED_BASE = ['prenom'];
+    const REQUIRED_BASE = ['prenom','phone'];
     const REQUIRED_ADDRESS = ['nom','adresse','npa','ville'];
     const requiredFields = () => deliveryMode === 'retrait' ? REQUIRED_BASE : REQUIRED_BASE.concat(REQUIRED_ADDRESS);
     const proofRequired = () => deliveryMode !== 'retrait';
@@ -870,8 +874,15 @@
     }
 
     function isValidPhoneNumber(value) {
-        const digits = value.replace(/[^\d]/g, '');
-        return digits.length === 9;
+        return phoneDigits(value).length === 9;
+    }
+
+    // Accepte 079 123 45 67, 79 123 45 67, +41 79…, 0041 79… : garde les 9 chiffres utiles
+    function phoneDigits(value) {
+        const code = document.getElementById('phone-prefix').value.slice(1);
+        let n = value.replace(/[^\d]/g, '').replace(/^00/, '');
+        if (n.length > 10 && n.startsWith(code)) n = n.slice(code.length);
+        return n.replace(/^0/, '');
     }
 
     // Panier sous le minimum : combien de bâtons ajouter pour pouvoir commander (0 = minimum atteint)
@@ -968,7 +979,7 @@
         const note = document.getElementById('note').value.trim();
         const prefix = document.getElementById('phone-prefix').value;
         const phoneInput = document.getElementById('phone').value.trim();
-        const phone = phoneInput ? prefix + ' ' + phoneInput : 'N/A';
+        const phone = prefix + ' ' + phoneDigits(phoneInput);
         const adresse = document.getElementById('adresse').value.trim();
         const npa = document.getElementById('npa').value.trim();
         const ville = document.getElementById('ville').value.trim();
@@ -1021,13 +1032,17 @@ ${dateStr}`;
         btn.disabled = true; document.getElementById('btnSpinner').style.display = 'inline-block'; document.getElementById('btnArrow').style.display = 'none';
         showToast(T.t_sending ? T.t_sending[LANG] : 'Envoi...', 'info');
 
+        enregistrer({ nom: nom ? prenom + ' ' + nom : prenom, tel: phone,
+            commune: deliveryMode === 'retrait' ? '' : npa + ' ' + ville, adresse: deliveryMode === 'retrait' ? '' : adresse,
+            service: deliveryMode === 'retrait' ? 'Sur place' : 'Livraison',
+            description: `${items}${thicknessLine}${note ? '\n📝 ' + note : ''}\n💳 TOTAL : CHF ${currentTotal.toFixed(2)}\n${fileReady ? '💳 Dit avoir déjà payé (capture sur WhatsApp)' : '💳 À payer sur place (Twint)'}` }, orderId);
+
         const waUrl = 'https://wa.me/41779496504?text=' + encodeURIComponent(message);
         window.open(waUrl, '_blank', 'noopener');
 
         const waLink = document.getElementById('orderSuccessWaLink');
         if (waLink) waLink.href = waUrl;
         setText('orderSuccessBody', fileReady ? 'order_success_body' : 'order_success_nofile');
-        mesurer('f4');
         document.getElementById('orderSuccessPanel').style.display = 'block';
         document.getElementById('orderSuccessPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
 
@@ -1057,6 +1072,22 @@ ${dateStr}`;
         } catch (x) {}
     }
 
+    // La commande est aussi enregistrée dans /demandes (en plus de WhatsApp). Si l'enregistrement échoue,
+    // WhatsApp s'ouvre quand même. Un 2e clic sur la même commande ne crée pas de doublon.
+    // Le moteur compte « envoyé » (f4) tout seul quand /api/demande répond OK.
+    let derniere = '';
+    function enregistrer(c, orderId) {
+        const cle = JSON.stringify(c);
+        if (cle === derniere) return;
+        derniere = cle;
+        let ab = '';
+        try { const x = JSON.parse(sessionStorage.getItem('ab') || 'null'); if (x && x.t && x.v) ab = x.t + ':' + x.v; } catch (e) {}
+        fetch('/api/demande', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ ...c, description: orderId + '\n' + c.description, page: location.pathname, site_web: '', ab: ab }).toString() })
+            .then(res => { if (!res.ok) throw new Error(res.status); })
+            .catch(() => { derniere = ''; mesurer('f4'); });
+    }
+
     // « Acheter » depuis une fiche produit (checkout.html?p=charbon) : le panier contient CE produit
     function initCart() {
         const p = new URLSearchParams(location.search).get('p');
@@ -1065,6 +1096,7 @@ ${dateStr}`;
         ['allotogo', 'siwak', 'girofle', 'charbon'].forEach(k => updateQty(k, 0));
         document.getElementById('upsellCheck').checked = QTY.upsell > 0;
         document.getElementById('upsellToggle').classList.toggle('active', QTY.upsell > 0);
+        addToMinimum(); // complété avec des bâtons jusqu'au minimum : la commande n'arrive jamais bloquée
     }
 
     let toastTimer; function showToast(msg, type = 'info') { const el = document.getElementById('toast'); document.getElementById('toastMsg').textContent = msg; el.className = 'toast ' + type + ' show'; clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 4200); }
@@ -1082,7 +1114,7 @@ ${dateStr}`;
     });
 </script>
 <script>window.onSivaaLanguageChange = applyCheckoutLanguage;</script>
-<script src="/i18n.js?v=1a037b0ef7" defer=""></script>
+<script src="/i18n.js?v=b4c90162ab" defer=""></script>
 
 
 </body></html>

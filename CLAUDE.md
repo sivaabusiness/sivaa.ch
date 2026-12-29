@@ -16,4 +16,8 @@
   désactivé dans demandes.html. Les stats restent strictement locales à ce site.
 
 ## Test A/B en cours
-Aucun.
+**EN COURS depuis le 29.12.2026 : test « couleurs »** (détails dans TESTS-AB.md).
+A = version sombre d'origine, B = version claire et colorée, sur toutes les pages publiques.
+Fin au plus tôt le 05.01.2027 avec 50 visites par version, au plus tard le 09.02.2027 (sinon on garde A).
+Les pages contiennent un bloc `<!-- AB:couleurs -->` généré par `_build/ab-couleurs.mjs` : ne pas le
+modifier à la main. Pour terminer : changer ETAT dans ce fichier, puis `cd _build && node build-pages.mjs`.
